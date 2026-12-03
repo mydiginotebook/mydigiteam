@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYDIGI TEAM | Customer Workspace</title>
+<style>
+:root{color-scheme:light;--navy:#142b49;--blue:#2463eb;--ink:#172033;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:800;letter-spacing:.4px}.tag{font-size:12px;color:#d7e3f5;margin-top:3px}
+main{max-width:1100px;margin:32px auto;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px #10213b0b}
+.narrow{max-width:440px;margin:55px auto}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:26px;margin:8px 0 10px}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:white;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:#eaf0ff;color:#1d4ed8}button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.notice{padding:12px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:13px;margin-top:14px;white-space:pre-wrap}
+.notice.error{background:#fff1f0;color:#b42318}.hidden{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;text-align:left;color:var(--ink);width:100%}
+.tile strong{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}a{color:#245de5}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.assignment{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}
+.assignment h3{font-size:16px;margin:0 0 6px}.meta{font-size:12px;color:var(--muted);line-height:1.6}
+.update{border-left:3px solid #cbd5e1;padding:8px 10px;margin:9px 0;background:#f8fafc;font-size:13px}
+.memberlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.member{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:9px;font-size:13px}
+.member input{width:auto}
+footer{text-align:center;color:#8993a4;font-size:12px;padding:28px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MYDIGI TEAM</div><div class="tag">One workspace. Your whole team.</div></div><div class="small" style="color:#d7e3f5">Customer Portal</div></header>
+<main>
+<section id="login" class="panel narrow">
+<div class="eyebrow">Customer access</div><h1>Welcome back</h1>
+<p>Sign in with the individual login provided by your company administrator.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@company.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+<div class="actions"><button id="loginBtn" type="submit">Sign in</button></div>
+</form>
+<div id="loginMsg" class="notice hidden" role="status"></div>
+<p class="small">Need access? Contact your company owner. Accounts are created by MYDIGI Super Admin.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="topline"><div><div class="eyebrow">Company workspace</div><h1 id="welcome">Welcome</h1><p id="companyLine">Loading your company…</p></div><button id="logoutBtn" class="secondary">Sign out</button></div>
+<div class="tiles">
+<button class="tile" id="siteTile"><strong>Site Activity</strong><span>Assignments and daily progress · Open module</span></button>
+<div class="tile"><strong>Purchase Details</strong><span>Supplier purchases and bills</span></div>
+<div class="tile"><strong>Material IN / OUT</strong><span>Track stock movement</span></div>
+<div class="tile"><strong>Damage & Returns</strong><span>Record damaged and returned items</span></div>
+<div class="tile"><strong>Bills & Payments</strong><span>Billing and payment receipts</span></div>
+<div class="tile"><strong>Personal Expenses</strong><span>Track work-related expenses</span></div>
+<div class="tile"><strong>To-Do List</strong><span>Tasks, priorities and status</span></div>
+<div class="tile"><strong>Daily Timetable</strong><span>Plan daily activities</span></div>
+</div>
+<div id="dashMsg" class="notice">Your company workspace is connected.</div>
+</div>
+</section>
+
+<section id="siteModule" class="hidden">
+<div class="panel">
+<div class="sectionhead"><div><div class="eyebrow">Daily operations</div><h1>Site Activity</h1><p id="siteCompanyLine">Team assignments and daily progress.</p></div>
+<div class="actions"><button id="backBtn" class="secondary">Back to dashboard</button></div></div>
+<div id="createPanel" class="panel hidden" style="box-shadow:none;background:#f9fbff">
+<h2>Create Site Assignment</h2>
+<form id="assignmentForm">
+<div class="grid2">
+<div><label for="siteName">Site name *</label><input id="siteName" required placeholder="Project / site name"></div>
+<div><label for="siteLocation">Site location</label><input id="siteLocation" placeholder="Address / area"></div>
+<div><label for="pinCode">PIN code</label><input id="pinCode" inputmode="numeric" placeholder="PIN code"></div>
+<div><label for="workDate">Work date *</label><input id="workDate" type="date" required></div>
+</div>
+<label for="taskTitle">Assignment / task title *</label><input id="taskTitle" required placeholder="e.g. First floor slab shuttering">
+<label for="taskDescription">Description</label><textarea id="taskDescription" placeholder="Work details and instructions"></textarea>
+<label>Assign to team members *</label><div id="memberList" class="memberlist"><span class="small">Loading team members…</span></div>
+<div class="actions"><button id="createBtn" type="submit">Create assignment</button></div>
+</form>
+<div id="createMsg" class="notice hidden"></div>
+</div>
+
+<div class="panel" style="box-shadow:none;margin-top:16px">
+<div class="sectionhead"><h2>Assignments & Progress</h2><button id="refreshBtn" class="secondary">Refresh</button></div>
+<div id="assignmentList"><p>Loading assignments…</p></div>
+</div>
+
+<div class="panel" style="box-shadow:none;margin-top:16px">
+<h2>Submit Daily Progress</h2>
+<form id="progressForm">
+<label for="progressAssignment">Select assignment *</label><select id="progressAssignment" required><option value="">Choose assignment</option></select>
+<div class="grid2">
+<div><label for="activityDate">Activity date *</label><input id="activityDate" type="date" required></div>
+<div><label for="checkIn">Check-in time</label><input id="checkIn" type="time"></div>
+<div><label for="checkOut">Check-out time</label><input id="checkOut" type="time"></div>
+</div>
+<label for="activityDone">Work performed *</label><textarea id="activityDone" required placeholder="What work did you complete today?"></textarea>
+<label for="progressNote">Progress note</label><textarea id="progressNote" placeholder="Progress / quantity / stage"></textarea>
+<label for="issues">Issues or delays</label><textarea id="issues" placeholder="Any issue requiring attention?"></textarea>
+<label for="remarks">Remarks</label><textarea id="remarks" placeholder="Additional remarks"></textarea>
+<div class="actions"><button id="progressBtn" type="submit">Submit progress</button></div>
+</form>
+<div id="progressMsg" class="notice hidden"></div>
+</div>
+<div id="siteMsg" class="notice">Only assignments available to your login will be displayed.</div>
+</div>
+</section>
+</main><footer>MYDIGI TEAM · Powered by MYDIGI</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://nqkfvzcbooxqmelbktbg.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzgwODAsImV4cCI6MjExMTg1NDA4MH0._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let currentSession=null, activeCompanyId=null, activeRole='', assignments=[];
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error');}
+function localTimestamp(date,time){if(!date||!time)return null;return new Date(date+'T'+time).toISOString();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function showSession(session){
+ currentSession=session;
+ if(!session){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('siteModule').classList.add('hidden');return;}
+ $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('siteModule').classList.add('hidden');
+ $('welcome').textContent='Welcome, '+(session.user.email||'Team Member');
+ const {data,error}=await db.from('company_memberships').select('company_id,role,companies(company_name,company_code)').eq('user_id',session.user.id);
+ if(error){message('dashMsg','Could not load company details: '+error.message,true);return;}
+ if(!data||!data.length){$('companyLine').textContent='No company has been assigned to this login yet.';activeCompanyId=null;return;}
+ activeCompanyId=data[0].company_id;activeRole=data[0].role;
+ $('companyLine').textContent=data.map(x=>`${x.companies?.company_name||'Company'} · ${x.role}`).join(' | ');
+ $('siteCompanyLine').textContent=(data[0].companies?.company_name||'Your company')+' · '+activeRole;
+ message('dashMsg','Signed in successfully. Your company workspace is connected.');
+}
+async function loadMembers(){
+ const box=$('memberList');box.innerHTML='<span class="small">Loading team members…</span>';
+ const {data,error}=await db.from('company_memberships').select('user_id,role,user_profiles(full_name)').eq('company_id',activeCompanyId);
+ if(error){box.textContent='Could not load team members: '+error.message;return;}
+ if(!data?.length){box.textContent='No company members found.';return;}
+ box.innerHTML=data.filter(m=>m.user_id!==currentSession.user.id).map(m=>{
+  const name=m.user_profiles?.full_name||('Team member · '+m.user_id.slice(0,8));
+  return `<label class="member"><input type="checkbox" name="assignees" value="${esc(m.user_id)}"><span>${esc(name)} <span class="small">(${esc(m.role)})</span></span></label>`;
+ }).join('')||'<span class="small">No other members available to assign.</span>';
+}
+async function loadAssignments(){
+ $('assignmentList').innerHTML='<p>Loading assignments…</p>';
+ const {data,error}=await db.from('site_assignments').select('*').eq('company_id',activeCompanyId).order('created_at',{ascending:false});
+ if(error){$('assignmentList').textContent='Could not load assignments: '+error.message;return;}
+ assignments=data||[];
+ const select=$('progressAssignment');select.innerHTML='<option value="">Choose assignment</option>';
+ assignments.filter(a=>a.status!=='completed').forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.site_name+' — '+a.task_title;select.appendChild(o);});
+ if(!assignments.length){$('assignmentList').innerHTML='<p>No site assignments yet.</p>';return;}
+ const updatesByAssignment={};
+ for(const a of assignments){
+  const {data:u,error:ue}=await db.from('site_activity_updates').select('*').eq('assignment_id',a.id).order('created_at',{ascending:false});
+  if(!ue)updatesByAssignment[a.id]=u||[];
+ }
+ $('assignmentList').innerHTML=assignments.map(a=>{
+  const updates=updatesByAssignment[a.id]||[];
+  return `<article class="assignment"><h3>${esc(a.site_name)} — ${esc(a.task_title)}</h3>
+  <div class="meta">${esc(a.site_location||'Location not added')} · PIN ${esc(a.pin_code||'—')} · Work date ${esc(a.work_date||'—')}<br>Status: ${esc(a.status)} · ${esc(a.description||'')}</div>
+  <div class="meta" style="margin-top:8px;font-weight:700">Daily updates (${updates.length})</div>
+  ${updates.length?updates.map(u=>`<div class="update"><b>${esc(u.activity_date||'')}</b> · ${esc(u.activity_done||'')}<br>${esc(u.progress_note||'')}${u.issues?'<br><b>Issue:</b> '+esc(u.issues):''}${u.remarks?'<br><b>Remarks:</b> '+esc(u.remarks):''}<div class="meta">Submitted: ${new Date(u.created_at).toLocaleString()}</div></div>`).join(''):'<div class="small">No progress submitted yet.</div>'}
+  </article>`;
+ }).join('');
+}
+async function openSite(){
+ if(!activeCompanyId){message('siteMsg','This login is not linked to a company.',true);return;}
+ $('dashboard').classList.add('hidden');$('siteModule').classList.remove('hidden');
+ const canCreate=['owner','company_admin','manager'].includes(activeRole);
+ $('createPanel').classList.toggle('hidden',!canCreate);
+ const today=new Date().toISOString().slice(0,10);$('workDate').value=today;$('activityDate').value=today;
+ await Promise.all([loadAssignments(),canCreate?loadMembers():Promise.resolve()]);
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginBtn').disabled=true;
+ const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ $('loginBtn').disabled=false;if(error){message('loginMsg',error.message,true);return;}
+ message('loginMsg','Signed in. Loading your workspace…');await showSession(data.session);
+});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();await showSession(null);});
+$('siteTile').addEventListener('click',openSite);
+$('backBtn').addEventListener('click',()=>{$('siteModule').classList.add('hidden');$('dashboard').classList.remove('hidden');});
+$('refreshBtn').addEventListener('click',loadAssignments);
+$('assignmentForm').addEventListener('submit',async e=>{
+ e.preventDefault();const selected=[...document.querySelectorAll('input[name="assignees"]:checked')].map(x=>x.value);
+ if(!selected.length){message('createMsg','Select at least one team member.',true);return;}
+ $('createBtn').disabled=true;
+ const payload={company_id:activeCompanyId,site_name:$('siteName').value.trim(),site_location:$('siteLocation').value.trim()||null,pin_code:$('pinCode').value.trim()||null,work_date:$('workDate').value,task_title:$('taskTitle').value.trim(),description:$('taskDescription').value.trim()||null,assigned_by:currentSession.user.id};
+ const {data,error}=await db.from('site_assignments').insert(payload).select().single();
+ if(error){$('createBtn').disabled=false;message('createMsg','Could not create assignment: '+error.message,true);return;}
+ const rows=selected.map(user_id=>({assignment_id:data.id,company_id:activeCompanyId,user_id,assigned_by:currentSession.user.id}));
+ const {error:memberError}=await db.from('site_assignment_members').insert(rows);
+ $('createBtn').disabled=false;
+ if(memberError){message('createMsg','Assignment created, but member assignment failed: '+memberError.message,true);}else{message('createMsg','Assignment created and team members assigned.');$('assignmentForm').reset();$('workDate').value=new Date().toISOString().slice(0,10);}
+ await loadAssignments();
+});
+$('progressForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('progressBtn').disabled=true;
+ const date=$('activityDate').value;
+ const payload={assignment_id:$('progressAssignment').value,company_id:activeCompanyId,user_id:currentSession.user.id,activity_date:date,check_in_at:localTimestamp(date,$('checkIn').value),check_out_at:localTimestamp(date,$('checkOut').value),activity_done:$('activityDone').value.trim(),progress_note:$('progressNote').value.trim()||null,issues:$('issues').value.trim()||null,remarks:$('remarks').value.trim()||null};
+ const {error}=await db.from('site_activity_updates').insert(payload);
+ $('progressBtn').disabled=false;
+ if(error){message('progressMsg','Could not submit progress: '+error.message,true);return;}
+ message('progressMsg','Daily progress submitted successfully.');$('progressForm').reset();$('activityDate').value=new Date().toISOString().slice(0,10);await loadAssignments();
+});
+db.auth.getSession().then(({data})=>showSession(data.session));
+db.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null);});
+</script>
+</body></html>
