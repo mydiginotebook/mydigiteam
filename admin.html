@@ -620,4 +620,52 @@ const {data,error}=await db.from('permission_audit_logs')
 .eq('company_id',currentCompany)
 .eq('target_user_id',currentUser)
 .order('changed_at',{ascending:false})
-.limi
+.limit(30);
+
+if(error){
+$('audit').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';
+return;
+}
+
+$('audit').innerHTML=data?.length?
+data.map(x=>'<tr>'+
+'<td>'+esc(x.changed_at?new Date(x.changed_at).toLocaleString():'—')+'</td>'+
+'<td>'+esc(x.action||'—')+'</td>'+
+'<td>'+esc(x.service_key?nice(x.service_key):'—')+'</td>'+
+'<td>'+esc(x.function_key?nice(x.function_key):'—')+'</td>'+
+'<td>'+esc(x.changed_by||'—')+'</td>'+
+'</tr>').join('')
+:'<tr><td colspan="5">No permission changes recorded.</td></tr>';
+}
+
+function openService(url){
+if(!url)return;
+window.location.href=url;
+}
+
+$('company').onchange=loadMembers;
+$('member').onchange=loadPermissions;
+$('refreshAll').onclick=refreshDashboard;
+$('reloadCompanies').onclick=refreshDashboard;
+
+$('logout').onclick=async()=>{
+await db.auth.signOut();
+checkedSessionUser='';
+checkAdmin(null);
+};
+
+db.auth.onAuthStateChange((_event,session)=>{
+checkAdmin(session);
+});
+
+db.auth.getSession().then(({data,error})=>{
+if(error){
+note('loginMsg',error.message,'error');
+$('loginMsg').classList.remove('hidden');
+return;
+}
+checkAdmin(data.session);
+});
+</script>
+</body>
+</html>
