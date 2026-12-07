@@ -1,216 +1,44 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYDIGI TEAM | Customer Workspace</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142b49"><link rel="manifest" href="manifest.webmanifest"><title>MYDIGI TEAM | Customer Workspace</title>
 <style>
-:root{color-scheme:light;--navy:#142b49;--blue:#2463eb;--ink:#172033;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-size:20px;font-weight:800;letter-spacing:.4px}.tag{font-size:12px;color:#d7e3f5;margin-top:3px}
-main{max-width:1100px;margin:32px auto;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px #10213b0b}
-.narrow{max-width:440px;margin:55px auto}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:26px;margin:8px 0 10px}h2{font-size:19px;margin:0 0 14px}p{color:var(--muted);line-height:1.5}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:78px;resize:vertical}
-button{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:white;font-weight:750;font-size:14px;cursor:pointer}
-button.secondary{background:#eaf0ff;color:#1d4ed8}button:disabled{opacity:.55;cursor:wait}
-.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.notice{padding:12px 14px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:13px;margin-top:14px;white-space:pre-wrap}
-.notice.error{background:#fff1f0;color:#b42318}.hidden{display:none!important}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
-.tile{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;text-align:left;color:var(--ink);width:100%}
-.tile strong{display:block;margin-bottom:6px}.tile span{font-size:13px;color:var(--muted)}
-.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.small{font-size:12px;color:var(--muted)}a{color:#245de5}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.assignment{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}
-.assignment h3{font-size:16px;margin:0 0 6px}.meta{font-size:12px;color:var(--muted);line-height:1.6}
-.update{border-left:3px solid #cbd5e1;padding:8px 10px;margin:9px 0;background:#f8fafc;font-size:13px}
-.memberlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
-.member{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:9px;font-size:13px}
-.member input{width:auto}
-footer{text-align:center;color:#8993a4;font-size:12px;padding:28px}
-</style>
-</head>
-<body>
-<header><div><div class="brand">MYDIGI TEAM</div><div class="tag">One workspace. Your whole team.</div></div><div class="small" style="color:#d7e3f5">Customer Portal</div></header>
+:root{--navy:#142b49;--blue:#245de5;--ink:#172033;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb;--green:#067647;--red:#b42318}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--ink)}header{background:var(--navy);color:#fff;padding:17px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:850}.tag{font-size:12px;color:#d7e3f5;margin-top:3px}main{max-width:1150px;margin:28px auto;padding:0 15px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:15px}.narrow{max-width:440px;margin:55px auto}.eyebrow{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:1px;text-transform:uppercase}h1{font-size:25px;margin:7px 0 9px}h2{font-size:19px;margin:0 0 13px}h3{font-size:16px;margin:0 0 7px}p{color:var(--muted);line-height:1.5}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #d5dce7;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}button,.linkbtn{border:0;border-radius:9px;padding:11px 14px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.linkbtn.secondary{background:#eaf0ff;color:#245de5}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.notice{padding:11px 13px;border-radius:9px;background:#f1f5f9;color:#334155;font-size:13px;margin-top:12px;white-space:pre-wrap}.notice.error{background:#fff1f0;color:var(--red)}.notice.success{background:#ecfdf3;color:var(--green)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:17px}.tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;min-height:165px;display:flex;flex-direction:column}.tile p{font-size:13px;flex:1;margin:5px 0 13px}.tile .state{font-size:11px;color:var(--muted);margin-bottom:10px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.record{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}.record .meta{font-size:12px;color:var(--muted);line-height:1.6}.record p{font-size:13px;white-space:pre-wrap}.record a{color:var(--blue);display:inline-block;margin:4px 8px 0 0}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.footer{text-align:center;color:#8993a4;font-size:12px;padding:22px}@media(max-width:550px){.panel{padding:14px}h1{font-size:22px}}
+</style></head><body>
+<header><div><div class="brand">MYDIGI TEAM</div><div class="tag">One workspace. Your whole team.</div></div><div class="actions"><span id="who" class="small" style="color:#d7e3f5"></span><button id="logout" class="secondary hidden" type="button">Sign out</button></div></header>
 <main>
-<section id="login" class="panel narrow">
-<div class="eyebrow">Customer access</div><h1>Welcome back</h1>
-<p>Sign in with the individual login provided by your company administrator.</p>
-<form id="loginForm">
-<label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@company.com">
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
-<div class="actions"><button id="loginBtn" type="submit">Sign in</button></div>
-</form>
-<div id="loginMsg" class="notice hidden" role="status"></div>
-<p class="small">Need access? Contact your company owner. Accounts are created by MYDIGI Super Admin.</p>
-</section>
-
-<section id="dashboard" class="hidden">
-<div class="panel">
-<div class="topline"><div><div class="eyebrow">Company workspace</div><h1 id="welcome">Welcome</h1><p id="companyLine">Loading your company…</p></div><button id="logoutBtn" class="secondary">Sign out</button></div>
-<div class="tiles">
-<button class="tile" id="siteTile"><strong>Site Activity</strong><span>Assignments and daily progress · Open module</span></button>
-<div class="tile"><strong>Purchase Details</strong><span>Supplier purchases and bills</span></div>
-<div class="tile"><strong>Material IN / OUT</strong><span>Track stock movement</span></div>
-<div class="tile"><strong>Damage & Returns</strong><span>Record damaged and returned items</span></div>
-<div class="tile"><strong>Bills & Payments</strong><span>Billing and payment receipts</span></div>
-<div class="tile"><strong>Personal Expenses</strong><span>Track work-related expenses</span></div>
-<div class="tile"><strong>To-Do List</strong><span>Tasks, priorities and status</span></div>
-<div class="tile"><strong>Daily Timetable</strong><span>Plan daily activities</span></div>
-</div>
-<div id="dashMsg" class="notice">Your company workspace is connected.</div>
-</div>
-</section>
-
-<section id="siteModule" class="hidden">
-<div class="panel">
-<div class="sectionhead"><div><div class="eyebrow">Daily operations</div><h1>Site Activity</h1><p id="siteCompanyLine">Team assignments and daily progress.</p></div>
-<div class="actions"><button id="backBtn" class="secondary">Back to dashboard</button></div></div>
-<div id="createPanel" class="panel hidden" style="box-shadow:none;background:#f9fbff">
-<h2>Create Site Assignment</h2>
-<form id="assignmentForm">
-<div class="grid2">
-<div><label for="siteName">Site name *</label><input id="siteName" required placeholder="Project / site name"></div>
-<div><label for="siteLocation">Site location</label><input id="siteLocation" placeholder="Address / area"></div>
-<div><label for="pinCode">PIN code</label><input id="pinCode" inputmode="numeric" placeholder="PIN code"></div>
-<div><label for="workDate">Work date *</label><input id="workDate" type="date" required></div>
-</div>
-<label for="taskTitle">Assignment / task title *</label><input id="taskTitle" required placeholder="e.g. First floor slab shuttering">
-<label for="taskDescription">Description</label><textarea id="taskDescription" placeholder="Work details and instructions"></textarea>
-<label>Assign to team members *</label><div id="memberList" class="memberlist"><span class="small">Loading team members…</span></div>
-<div class="actions"><button id="createBtn" type="submit">Create assignment</button></div>
-</form>
-<div id="createMsg" class="notice hidden"></div>
-</div>
-
-<div class="panel" style="box-shadow:none;margin-top:16px">
-<div class="sectionhead"><h2>Assignments & Progress</h2><button id="refreshBtn" class="secondary">Refresh</button></div>
-<div id="assignmentList"><p>Loading assignments…</p></div>
-</div>
-
-<div class="panel" style="box-shadow:none;margin-top:16px">
-<h2>Submit Daily Progress</h2>
-<form id="progressForm">
-<label for="progressAssignment">Select assignment *</label><select id="progressAssignment" required><option value="">Choose assignment</option></select>
-<div class="grid2">
-<div><label for="activityDate">Activity date *</label><input id="activityDate" type="date" required></div>
-<div><label for="checkIn">Check-in time</label><input id="checkIn" type="time"></div>
-<div><label for="checkOut">Check-out time</label><input id="checkOut" type="time"></div>
-</div>
-<label for="activityDone">Work performed *</label><textarea id="activityDone" required placeholder="What work did you complete today?"></textarea>
-<label for="progressNote">Progress note</label><textarea id="progressNote" placeholder="Progress / quantity / stage"></textarea>
-<label for="issues">Issues or delays</label><textarea id="issues" placeholder="Any issue requiring attention?"></textarea>
-<label for="remarks">Remarks</label><textarea id="remarks" placeholder="Additional remarks"></textarea>
-<div class="actions"><button id="progressBtn" type="submit">Submit progress</button></div>
-</form>
-<div id="progressMsg" class="notice hidden"></div>
-</div>
-<div id="siteMsg" class="notice">Only assignments available to your login will be displayed.</div>
-</div>
-</section>
-</main><footer>MYDIGI TEAM · Powered by MYDIGI</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://nqkfvzcbooxqmelbktbg.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzgwODAsImV4cCI6MjExMTg1NDA4MH0._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const $ = id => document.getElementById(id);
-let currentSession=null, activeCompanyId=null, activeRole='', assignments=[];
-function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error');}
-function localTimestamp(date,time){if(!date||!time)return null;return new Date(date+'T'+time).toISOString();}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function showSession(session){
- currentSession=session;
- if(!session){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('siteModule').classList.add('hidden');return;}
- $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('siteModule').classList.add('hidden');
- $('welcome').textContent='Welcome, '+(session.user.email||'Team Member');
- const {data,error}=await db.from('company_memberships').select('company_id,role,companies(company_name,company_code)').eq('user_id',session.user.id);
- if(error){message('dashMsg','Could not load company details: '+error.message,true);return;}
- if(!data||!data.length){$('companyLine').textContent='No company has been assigned to this login yet.';activeCompanyId=null;return;}
- activeCompanyId=data[0].company_id;activeRole=data[0].role;
- $('companyLine').textContent=data.map(x=>`${x.companies?.company_name||'Company'} · ${x.role}`).join(' | ');
- $('siteCompanyLine').textContent=(data[0].companies?.company_name||'Your company')+' · '+activeRole;
- message('dashMsg','Signed in successfully. Your company workspace is connected.');
-}
-async function loadMembers(){
- const box=$('memberList');box.innerHTML='<span class="small">Loading team members…</span>';
- const {data,error}=await db.from('company_memberships').select('user_id,role,user_profiles(full_name)').eq('company_id',activeCompanyId);
- if(error){box.textContent='Could not load team members: '+error.message;return;}
- if(!data?.length){box.textContent='No company members found.';return;}
- box.innerHTML=data.filter(m=>m.user_id!==currentSession.user.id).map(m=>{
-  const name=m.user_profiles?.full_name||('Team member · '+m.user_id.slice(0,8));
-  return `<label class="member"><input type="checkbox" name="assignees" value="${esc(m.user_id)}"><span>${esc(name)} <span class="small">(${esc(m.role)})</span></span></label>`;
- }).join('')||'<span class="small">No other members available to assign.</span>';
-}
-async function loadAssignments(){
- $('assignmentList').innerHTML='<p>Loading assignments…</p>';
- const {data,error}=await db.from('site_assignments').select('*').eq('company_id',activeCompanyId).order('created_at',{ascending:false});
- if(error){$('assignmentList').textContent='Could not load assignments: '+error.message;return;}
- assignments=data||[];
- const select=$('progressAssignment');select.innerHTML='<option value="">Choose assignment</option>';
- assignments.filter(a=>a.status!=='completed').forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.site_name+' — '+a.task_title;select.appendChild(o);});
- if(!assignments.length){$('assignmentList').innerHTML='<p>No site assignments yet.</p>';return;}
- const updatesByAssignment={};
- for(const a of assignments){
-  const {data:u,error:ue}=await db.from('site_activity_updates').select('*').eq('assignment_id',a.id).order('created_at',{ascending:false});
-  if(!ue)updatesByAssignment[a.id]=u||[];
- }
- $('assignmentList').innerHTML=assignments.map(a=>{
-  const updates=updatesByAssignment[a.id]||[];
-  return `<article class="assignment"><h3>${esc(a.site_name)} — ${esc(a.task_title)}</h3>
-  <div class="meta">${esc(a.site_location||'Location not added')} · PIN ${esc(a.pin_code||'—')} · Work date ${esc(a.work_date||'—')}<br>Status: ${esc(a.status)} · ${esc(a.description||'')}</div>
-  <div class="meta" style="margin-top:8px;font-weight:700">Daily updates (${updates.length})</div>
-  ${updates.length?updates.map(u=>`<div class="update"><b>${esc(u.activity_date||'')}</b> · ${esc(u.activity_done||'')}<br>${esc(u.progress_note||'')}${u.issues?'<br><b>Issue:</b> '+esc(u.issues):''}${u.remarks?'<br><b>Remarks:</b> '+esc(u.remarks):''}<div class="meta">Submitted: ${new Date(u.created_at).toLocaleString()}</div></div>`).join(''):'<div class="small">No progress submitted yet.</div>'}
-  </article>`;
- }).join('');
-}
-async function openSite(){
- if(!activeCompanyId){message('siteMsg','This login is not linked to a company.',true);return;}
- $('dashboard').classList.add('hidden');$('siteModule').classList.remove('hidden');
- const canCreate=['owner','company_admin','manager'].includes(activeRole);
- $('createPanel').classList.toggle('hidden',!canCreate);
- const today=new Date().toISOString().slice(0,10);$('workDate').value=today;$('activityDate').value=today;
- await Promise.all([loadAssignments(),canCreate?loadMembers():Promise.resolve()]);
-}
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();$('loginBtn').disabled=true;
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
- $('loginBtn').disabled=false;if(error){message('loginMsg',error.message,true);return;}
- message('loginMsg','Signed in. Loading your workspace…');await showSession(data.session);
-});
-$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();await showSession(null);});
-$('siteTile').addEventListener('click',openSite);
-$('backBtn').addEventListener('click',()=>{$('siteModule').classList.add('hidden');$('dashboard').classList.remove('hidden');});
-$('refreshBtn').addEventListener('click',loadAssignments);
-$('assignmentForm').addEventListener('submit',async e=>{
- e.preventDefault();const selected=[...document.querySelectorAll('input[name="assignees"]:checked')].map(x=>x.value);
- if(!selected.length){message('createMsg','Select at least one team member.',true);return;}
- $('createBtn').disabled=true;
- const payload={company_id:activeCompanyId,site_name:$('siteName').value.trim(),site_location:$('siteLocation').value.trim()||null,pin_code:$('pinCode').value.trim()||null,work_date:$('workDate').value,task_title:$('taskTitle').value.trim(),description:$('taskDescription').value.trim()||null,assigned_by:currentSession.user.id};
- const {data,error}=await db.from('site_assignments').insert(payload).select().single();
- if(error){$('createBtn').disabled=false;message('createMsg','Could not create assignment: '+error.message,true);return;}
- const rows=selected.map(user_id=>({assignment_id:data.id,company_id:activeCompanyId,user_id,assigned_by:currentSession.user.id}));
- const {error:memberError}=await db.from('site_assignment_members').insert(rows);
- $('createBtn').disabled=false;
- if(memberError){message('createMsg','Assignment created, but member assignment failed: '+memberError.message,true);}else{message('createMsg','Assignment created and team members assigned.');$('assignmentForm').reset();$('workDate').value=new Date().toISOString().slice(0,10);}
- await loadAssignments();
-});
-$('progressForm').addEventListener('submit',async e=>{
- e.preventDefault();$('progressBtn').disabled=true;
- const date=$('activityDate').value;
- const payload={assignment_id:$('progressAssignment').value,company_id:activeCompanyId,user_id:currentSession.user.id,activity_date:date,check_in_at:localTimestamp(date,$('checkIn').value),check_out_at:localTimestamp(date,$('checkOut').value),activity_done:$('activityDone').value.trim(),progress_note:$('progressNote').value.trim()||null,issues:$('issues').value.trim()||null,remarks:$('remarks').value.trim()||null};
- const {error}=await db.from('site_activity_updates').insert(payload);
- $('progressBtn').disabled=false;
- if(error){message('progressMsg','Could not submit progress: '+error.message,true);return;}
- message('progressMsg','Daily progress submitted successfully.');$('progressForm').reset();$('activityDate').value=new Date().toISOString().slice(0,10);await loadAssignments();
-});
-db.auth.getSession().then(({data})=>showSession(data.session));
-db.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null);});
-</script>
-</body></html>
-  
+<section id="login" class="panel narrow"><div class="eyebrow">Customer access</div><h1>Welcome back</h1><p>Sign in with your existing MYDIGI account to open the services assigned to you.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button id="loginBtn" type="submit">Sign in</button></div></form><div id="loginMsg" class="notice hidden" role="status"></div><p class="small">Need an account or company access? Contact your MYDIGI administrator.</p></section>
+<section id="dashboard" class="hidden"><div class="panel"><div class="topline"><div><div class="eyebrow">Your company workspace</div><h1 id="welcome">Welcome</h1><p id="companyLine">Loading company access…</p></div><div style="min-width:210px"><label for="companySelect">Company workspace</label><select id="companySelect"></select></div></div><div id="dashMsg" class="notice">Loading your permitted services…</div><div id="serviceTiles" class="tiles"></div></div></section>
+<section id="recordsView" class="hidden"><div class="panel"><div class="topline"><div><div class="eyebrow" id="recordEyebrow">Service workspace</div><h1 id="recordHeading">Workspace</h1><p id="recordIntro">Company records and updates.</p></div><button id="backDashboard" class="secondary" type="button">Back to services</button></div><div id="recordAccessMsg" class="notice"></div></div><div class="panel" id="recordCreatePanel"><h2>Add a new record</h2><form id="recordForm"><div class="grid2"><div><label for="recordFunction">Record type / function *</label><select id="recordFunction" required></select></div><div><label for="recordDate">Date</label><input id="recordDate" type="date"></div><div><label for="recordTitle">Title *</label><input id="recordTitle" maxlength="180" required placeholder="Enter a short title"></div><div><label for="recordStatus">Status</label><select id="recordStatus"><option value="open">Open</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="on_hold">On hold</option></select></div></div><label for="recordDetails">Details / notes</label><textarea id="recordDetails" placeholder="Add the information your team needs"></textarea><label for="recordLinks">Photo, document or reference links (one HTTPS link per line)</label><textarea id="recordLinks" placeholder="https://…"></textarea><div class="actions"><button id="saveRecord" type="submit">Save record</button></div></form><div id="recordFormMsg" class="notice hidden"></div></div><div class="panel"><div class="topline"><h2>Company records</h2><button id="reloadRecords" class="secondary" type="button">Refresh records</button></div><div id="recordList">Loading records…</div></div></section>
+</main><div class="footer">MYDIGI TEAM · Secure customer workspace</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+'use strict';
+const SUPABASE_URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwiaWF0IjoxNzk2Mjc4MDgwLCJleHAiOjIxMTE4NTQwODB9._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY),$=id=>document.getElementById(id);
+const serviceDefs=[
+ {key:'project_management',name:'Project Management',desc:'Projects, site activity, daily progress and team coordination.',functions:['site_activity','purchase_details','material_in_out','damage_returns','bills_payments'],route:'mydigiteam-index-site-activity.html'},
+ {key:'personal_management',name:'Personal Management',desc:'Personal expenses, to-do list and daily timetable.',functions:['personal_expenses','todo_list','daily_timetable']},
+ {key:'payment_follow_up',name:'Payment Follow-up',desc:'Payment cases, verification, contact history and collection progress.',functions:['case_view','case_create','case_update','contact_log','payment_verification'],route:'payment-followup.html'},
+ {key:'task_follow_up',name:'Task Follow-up',desc:'Task creation, assignments, responsibilities and progress tracking.',functions:['task_view','task_create','task_update','task_assign']},
+ {key:'one_to_one',name:'One to One',desc:'Individual sessions, bookings and support management.',functions:['session_view','session_booking','session_management']},
+ {key:'learn',name:'Learn',desc:'Learning resources, course access and training management.',functions:['course_view','course_access','course_management']}
+];
+let session=null,companyMemberships=[],activeCompany='',activeService=null,servicePermissions=[],functionPermissions=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function note(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='notice '+type;}
+function canWrite(level){return ['use','manage','admin'].includes(level||'');}
+function serviceLevel(key){return servicePermissions.find(x=>x.service_key===key)?.permission_level||'none';}
+function functionLevel(service,fn){const override=functionPermissions.find(x=>x.service_key===service&&x.function_key===fn);return override?.permission_level||serviceLevel(service);}
+function hasView(level){return ['view','use','manage','admin'].includes(level||'');}
+function companyName(){const m=companyMemberships.find(x=>x.company_id===activeCompany);return m?.companies?.company_name||'Company workspace';}
+function showLogin(){ $('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('recordsView').classList.add('hidden');$('logout').classList.add('hidden'); }
+async function start(s){session=s;if(!s){showLogin();return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('who').textContent=s.user.email||'Signed in';$('welcome').textContent='Welcome to MYDIGI TEAM';const {data,error}=await db.from('company_memberships').select('company_id,role,companies(company_name,company_code)').eq('user_id',s.user.id);if(error){note('dashMsg','Could not load company memberships: '+error.message,'error');return}companyMemberships=data||[];if(!companyMemberships.length){$('companyLine').textContent='No company is linked to this login yet.';$('companySelect').innerHTML='';$('serviceTiles').innerHTML='';note('dashMsg','Your MYDIGI account exists, but a company administrator has not assigned it to a company.','error');return}$('companySelect').innerHTML=companyMemberships.map(m=>'<option value="'+esc(m.company_id)+'">'+esc(m.companies?.company_name||'Company')+(m.companies?.company_code?' · '+esc(m.companies.company_code):'')+'</option>').join('');activeCompany=companyMemberships[0].company_id;await loadCompanyAccess();}
+async function loadCompanyAccess(){activeCompany=$('companySelect').value||activeCompany;const m=companyMemberships.find(x=>x.company_id===activeCompany);$('companyLine').textContent=companyName()+' · Your role: '+(m?.role||'member');note('dashMsg','Checking your service and function permissions…');const [sp,fp]=await Promise.all([db.from('service_permissions').select('service_key,permission_level').eq('company_id',activeCompany).eq('user_id',session.user.id),db.from('function_permissions').select('service_key,function_key,permission_level').eq('company_id',activeCompany).eq('user_id',session.user.id)]);if(sp.error||fp.error){note('dashMsg','Permission check failed: '+(sp.error||fp.error).message,'error');return}servicePermissions=sp.data||[];functionPermissions=fp.data||[];renderTiles();}
+function renderTiles(){const allowed=serviceDefs.filter(s=>hasView(serviceLevel(s.key))||functionPermissions.some(f=>f.service_key===s.key&&hasView(f.permission_level)));if(!allowed.length){$('serviceTiles').innerHTML='';note('dashMsg','No services have been assigned to this company login yet. Ask your MYDIGI administrator to grant service access.','error');return}note('dashMsg',allowed.length+' of 6 services are enabled for this login. Access is checked again by the database for every record operation.','success');$('serviceTiles').innerHTML=allowed.map(s=>{const level=serviceLevel(s.key);return '<article class="tile"><div class="eyebrow">MYDIGI service</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="state">Access: '+level.toUpperCase()+'</div><div class="actions">'+(s.route?'<a class="linkbtn" href="'+s.route+'">Open workspace</a>':'<button type="button" data-service="'+s.key+'">Open workspace</button>')+'</div></article>';}).join('');$('serviceTiles').querySelectorAll('[data-service]').forEach(b=>b.onclick=()=>openRecords(b.dataset.service));}
+function openRecords(key){activeService=serviceDefs.find(x=>x.key===key);if(!activeService)return;$('dashboard').classList.add('hidden');$('recordsView').classList.remove('hidden');$('recordEyebrow').textContent=companyName();$('recordHeading').textContent=activeService.name;$('recordIntro').textContent=activeService.desc+' Records are stored against the selected company.';const writable=activeService.functions.filter(fn=>canWrite(functionLevel(key,fn)));$('recordCreatePanel').classList.toggle('hidden',!writable.length);$('recordFunction').innerHTML=writable.map(fn=>'<option value="'+fn+'">'+fn.replaceAll('_',' ')+'</option>').join('');if(!writable.length)note('recordAccessMsg','View-only access. You can read records but cannot create or edit them.','success');else note('recordAccessMsg','You can create records for the functions your administrator has enabled.','success');$('recordDate').value=new Date().toISOString().slice(0,10);loadRecords();}
+async function loadRecords(){if(!activeService)return;$('recordList').textContent='Loading records…';const {data,error}=await db.from('service_records').select('id,function_key,title,record_date,status,data,attachment_links,created_at').eq('company_id',activeCompany).eq('service_key',activeService.key).order('created_at',{ascending:false}).limit(100);if(error){$('recordList').textContent='Could not load records: '+error.message;return}if(!data?.length){$('recordList').innerHTML='<p>No records found for this service yet.</p>';return}$('recordList').innerHTML=data.map(r=>{const d=r.data&&typeof r.data==='object'?r.data:{};const links=Array.isArray(r.attachment_links)?r.attachment_links:[];return '<article class="record"><h3>'+esc(r.title)+'</h3><div class="meta">'+esc(r.function_key.replaceAll('_',' '))+' · '+esc(r.record_date||'No date')+' · '+esc(r.status||'open')+' · '+esc(new Date(r.created_at).toLocaleString())+'</div>'+(d.details?'<p>'+esc(d.details)+'</p>':'')+(d.reference?'<div class="meta">Reference: '+esc(d.reference)+'</div>':'')+(links.length?links.map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">Open attachment / link</a>').join(''):'')+'</article>';}).join('');}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;note('loginMsg','Signing in…');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!data.session)throw new Error('No active login session returned.');await start(data.session);}catch(e){note('loginMsg','Sign-in failed: '+(e.message||String(e)),'error');}finally{b.disabled=false;}});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();});$('companySelect').addEventListener('change',loadCompanyAccess);$('backDashboard').addEventListener('click',()=>{$('recordsView').classList.add('hidden');$('dashboard').classList.remove('hidden');});$('reloadRecords').addEventListener('click',loadRecords);
+$('recordForm').addEventListener('submit',async e=>{e.preventDefault();if(!activeService)return;const fn=$('recordFunction').value;if(!canWrite(functionLevel(activeService.key,fn))){note('recordFormMsg','Your current permission does not allow this action.','error');return}const b=$('saveRecord');b.disabled=true;try{const urls=$('recordLinks').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);for(const u of urls){const parsed=new URL(u);if(parsed.protocol!=='https:')throw new Error('Attachment links must use HTTPS.')}const payload={company_id:activeCompany,service_key:activeService.key,function_key:fn,title:$('recordTitle').value.trim(),record_date:$('recordDate').value||null,status:$('recordStatus').value,data:{details:$('recordDetails').value.trim()},attachment_links:urls,created_by:session.user.id,updated_by:session.user.id};const {error}=await db.from('service_records').insert(payload);if(error)throw error;note('recordFormMsg','Record saved to the company workspace.','success');$('recordForm').reset();$('recordDate').value=new Date().toISOString().slice(0,10);await loadRecords();}catch(e){note('recordFormMsg','Could not save record: '+(e.message||String(e)),'error');}finally{b.disabled=false;}});
+db.auth.getSession().then(({data,error})=>{if(error)note('loginMsg','Session check failed: '+error.message,'error');else start(data.session);});db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;showLogin();}});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
