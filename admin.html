@@ -1,106 +1,78 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYDIGI APP'S | Super Admin</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYDIGI | Main Admin Dashboard</title>
 <style>
-:root{--navy:#142b49;--blue:#245de5;--bg:#f4f6fa;--line:#e5e9f0;--muted:#667085;--ink:#172033}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial}
-header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+:root{--navy:#142b49;--blue:#245de5;--bg:#f4f6fa;--line:#e5e9f0;--muted:#667085;--ink:#172033;--green:#067647;--amber:#b54708}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-size:21px;font-weight:850}.sub{font-size:12px;color:#cbd8eb;margin-top:3px}
-main{max-width:1100px;margin:28px auto;padding:0 15px}
-.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px}
-h1{font-size:25px;margin:5px 0 8px}h2{font-size:18px;margin:0 0 14px}
-p{color:var(--muted);line-height:1.5}
-.eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #d5dce7;border-radius:9px;background:white;font:inherit}
-button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:750;cursor:pointer}
-button.secondary{background:#eaf0ff;color:#245de5}
-button.danger{background:#fff0ee;color:#b42318}
-button:disabled{opacity:.5;cursor:wait}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.service{border:1px solid var(--line);border-radius:12px;padding:15px}
-.service h3{font-size:15px;margin:0 0 7px}
-.function{display:grid;grid-template-columns:1fr minmax(110px,150px) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:13px}
-.function select{padding:8px;font-size:12px}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.row>*{flex:1}
-.notice{background:#f1f5f9;padding:12px;border-radius:9px;font-size:13px;white-space:pre-wrap;margin-top:12px}
-.error{background:#fff0ee;color:#b42318}
-.success{background:#eaf8ef;color:#166534}
-.hidden{display:none!important}
-.small{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top}
-.scroll{overflow-x:auto}
-footer{text-align:center;color:#8993a4;padding:25px;font-size:12px}
-@media(max-width:550px){.panel{padding:16px}.function{grid-template-columns:1fr 105px}.function button{grid-column:1/-1}}
+main{max-width:1200px;margin:24px auto;padding:0 15px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px}
+h1{font-size:26px;margin:5px 0 7px}h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 7px}p{color:var(--muted);line-height:1.5}
+.eyebrow{font-size:11px;font-weight:850;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:17px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:14px}.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.service{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff;display:flex;flex-direction:column;min-height:170px}
+.service .num{font-size:11px;font-weight:800;color:var(--blue);margin-bottom:8px}.service p{font-size:12px;margin:0 0 12px;flex:1}
+.pill{display:inline-block;font-size:11px;border-radius:20px;padding:5px 8px;background:#eef2f6;color:#475467;margin:0 5px 8px 0}
+.pill.ready{background:#ecfdf3;color:var(--green)}.pill.pending{background:#fff6ed;color:var(--amber)}
+button{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:750;cursor:pointer;font:inherit;font-size:13px}
+button.secondary{background:#eaf0ff;color:#245de5}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid #d5dce7;border-radius:9px;background:white;font:inherit}
+.notice{background:#f1f5f9;padding:11px 13px;border-radius:9px;font-size:13px;white-space:pre-wrap;margin-top:12px}.error{background:#fff0ee;color:#b42318}.success{background:#eaf8ef;color:#166534}
+.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top}th{color:#475467;background:#fafbfc}
+.function{display:grid;grid-template-columns:1fr minmax(115px,150px) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:13px}.function select{padding:8px;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{text-align:center;color:#8993a4;padding:22px;font-size:12px}
+@media(max-width:550px){.panel{padding:15px}.function{grid-template-columns:1fr 105px}.function button{grid-column:1/-1}h1{font-size:22px}}
 </style>
 </head>
 <body>
-<header>
- <div><div class="brand">MYDIGI APP'S</div><div class="sub">Super Admin · Permission Control Centre</div></div>
- <button id="logout" class="secondary hidden">Sign out</button>
-</header>
+<header><div><div class="brand">MYDIGI APP'S</div><div class="sub">Main Admin Dashboard · All services and company access</div></div><div class="actions"><span id="signedIn" class="sub"></span><button id="logout" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="login" class="panel" style="max-width:430px;margin:55px auto">
- <div class="eyebrow">Restricted access</div>
- <h1>Super Admin Login</h1>
- <p>Sign in using your authorised MYDIGI administrator account.</p>
- <form id="loginForm">
-  <label>Email</label><input id="email" type="email" required autocomplete="username">
-  <label>Password</label><input id="password" type="password" required autocomplete="current-password">
-  <div style="margin-top:18px"><button id="loginBtn">Sign in</button></div>
- </form>
- <div id="loginMsg" class="notice hidden"></div>
+<div class="eyebrow">Restricted administration</div><h1>Super Admin Login</h1><p>Sign in using your authorised MYDIGI administrator account.</p>
+<form id="loginForm"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><div class="actions"><button id="loginBtn">Sign in</button></div></form>
+<div id="loginMsg" class="notice hidden"></div>
 </section>
-
-<section id="dashboard" class="hidden">
- <div class="panel">
-  <div class="eyebrow">Platform administration</div>
-  <h1>Permission Management</h1>
-  <p id="adminEmail"></p>
-  <div class="grid">
-   <div><label>1. Select Company</label><select id="company"><option value="">Loading companies...</option></select></div>
-   <div><label>2. Select Company Member</label><select id="member"><option value="">Select company first</option></select></div>
-  </div>
-  <div id="status" class="notice">Select a company and member to manage permissions.</div>
- </div>
-
- <div id="permissionArea" class="hidden">
-  <div class="panel">
-   <div class="row">
-    <div><div class="eyebrow">Service access</div><h2>Six Service Permissions</h2></div>
-    <button id="refresh" class="secondary">Refresh</button>
-   </div>
-   <p class="small">Higher levels include lower levels: Admin includes Manage, Use and View. No permission means no access.</p>
-   <div id="services" class="grid"></div>
-  </div>
-
-  <div class="panel">
-   <div class="eyebrow">Detailed access</div>
-   <h2>Function Permissions</h2>
-   <p class="small">A function-specific setting overrides the service-level permission. Remove the override to inherit the service permission.</p>
-   <div id="functions"></div>
-  </div>
-
-  <div class="panel">
-   <div class="eyebrow">Change records</div>
-   <h2>Permission Audit History</h2>
-   <div class="scroll"><table>
-    <thead><tr><th>Date</th><th>Action</th><th>Service</th><th>Function</th><th>Changed by</th></tr></thead>
-    <tbody id="audit"><tr><td colspan="5">Select a member.</td></tr></tbody>
-   </table></div>
-  </div>
- </div>
+<section id="app" class="hidden">
+<div class="panel">
+<div class="sectionhead"><div><div class="eyebrow">Platform overview</div><h1>Main Admin Dashboard</h1><p>Monitor registered companies, team members and service permissions from one screen.</p></div><button id="refreshAll" class="secondary">Refresh dashboard</button></div>
+<div class="stats">
+<div class="stat"><strong id="companyCount">—</strong><span>Registered companies</span></div>
+<div class="stat"><strong id="memberCount">—</strong><span>Company memberships</span></div>
+<div class="stat"><strong id="assignmentCount">—</strong><span>Active service assignments</span></div>
+<div class="stat"><strong id="enabledServices">—</strong><span>Services with access granted</span></div>
+</div><div id="dashMsg" class="notice">Loading dashboard data…</div>
+</div>
+<div class="panel">
+<div class="sectionhead"><div><div class="eyebrow">Service control centre</div><h2>All 6 MYDIGI Services</h2></div><span class="small">Company counts include companies with at least one member permitted for that service.</span></div>
+<div id="serviceCards" class="grid"></div>
+</div>
+<div class="panel">
+<div class="sectionhead"><div><div class="eyebrow">Customer / company directory</div><h2>Company-wise Service Access</h2></div><button id="reloadCompanies" class="secondary">Reload list</button></div>
+<div class="scroll"><table><thead><tr><th>Company</th><th>Company code</th><th>Members</th><th>Services permitted</th><th>Action</th></tr></thead><tbody id="companyRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+</div>
+<div class="panel" id="accessManager">
+<div class="eyebrow">Permission management</div><h2>Manage Company Member Access</h2>
+<p class="small">Select a company and then a member. Grant access separately for each of the six services. These controls save to the existing Supabase permission tables.</p>
+<div class="grid">
+<div><label>1. Select Company</label><select id="company"><option value="">Choose a company</option></select></div>
+<div><label>2. Select Company Member</label><select id="member"><option value="">Select company first</option></select></div>
+</div><div id="status" class="notice">Choose a company and member to manage access.</div>
+<div id="permissionArea" class="hidden">
+<div style="margin-top:18px"><h3>Service permissions</h3><div id="services" class="grid"></div></div>
+<div style="margin-top:22px"><h3>Detailed function permissions</h3><p class="small">Function setting overrides service-level access. Inherit removes the override.</p><div id="functions"></div></div>
+<div style="margin-top:22px"><h3>Permission audit history</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Action</th><th>Service</th><th>Function</th><th>Changed by</th></tr></thead><tbody id="audit"><tr><td colspan="5">Select a member.</td></tr></tbody></table></div></div>
+</div>
+</div>
 </section>
-</main>
-<footer>MYDIGI APP'S · Private administration</footer>
-
+</main><footer>MYDIGI APP'S · Private administration</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
@@ -109,147 +81,107 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);
 const levels=['none','view','use','manage','admin'];
 const services=[
- {key:'project_management',name:'Project Management',functions:['site_activity','purchase_details','material_in_out','damage_returns','bills_payments']},
- {key:'personal_management',name:'Personal Management',functions:['personal_expenses','todo_list','daily_timetable']},
- {key:'payment_follow_up',name:'Payment Follow-up',functions:['case_view','case_update','contact_log','payment_verification']},
- {key:'task_follow_up',name:'Task Follow-up',functions:['task_view','task_create','task_update','task_assign']},
- {key:'one_to_one',name:'One to One',functions:['session_view','session_booking','session_management']},
- {key:'learn',name:'Learn',functions:['course_view','course_access','course_management']}
+{key:'project_management',name:'Project Management',desc:'Projects, site activity, daily progress and team coordination.',url:'mydigiteam-index-site-activity.html',ready:true,functions:['site_activity','purchase_details','material_in_out','damage_returns','bills_payments']},
+{key:'personal_management',name:'Personal Management',desc:'Personal expenses, to-do list and daily timetable.',url:'',ready:false,functions:['personal_expenses','todo_list','daily_timetable']},
+{key:'payment_follow_up',name:'Payment Follow-up',desc:'Payment cases, verification, contact history and collection progress.',url:'payment-followup.html',ready:true,functions:['case_view','case_update','contact_log','payment_verification']},
+{key:'task_follow_up',name:'Task Follow-up',desc:'Task creation, assignments, responsibilities and progress tracking.',url:'',ready:false,functions:['task_view','task_create','task_update','task_assign']},
+{key:'one_to_one',name:'One to One',desc:'Individual sessions, bookings and support management.',url:'',ready:false,functions:['session_view','session_booking','session_management']},
+{key:'learn',name:'Learn',desc:'Learning resources, course access and training management.',url:'',ready:false,functions:['course_view','course_access','course_management']}
 ];
-const nice=s=>s.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+const nice=s=>String(s||'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let currentCompany='',currentUser='',serviceRows=[],functionRows=[];
-
-function message(text,type=''){
- $('status').textContent=text;
- $('status').className='notice '+type;
-}
-function levelSelect(value){
- return `<select class="level">${levels.map(x=>`<option value="${x}" ${x===value?'selected':''}>${nice(x)}</option>`).join('')}</select>`;
-}
+let companies=[],memberships=[],permissionRows=[],currentCompany='',currentUser='',serviceRows=[],functionRows=[];
+function note(id,msg,type=''){ $(id).textContent=msg;$(id).className='notice '+type; }
+function levelSelect(value,inherit=false){const opts=inherit?['inherit',...levels]:levels;return '<select class="level">'+opts.map(x=>'<option value="'+x+'" '+(x===value?'selected':'')+'>'+nice(x)+'</option>').join('')+'</select>';}
 async function checkAdmin(session){
- if(!session){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');return;}
+ if(!session){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('logout').classList.add('hidden');$('signedIn').textContent='';return;}
  const {data,error}=await db.rpc('is_platform_admin');
- if(error||data!==true){
-  await db.auth.signOut();
-  $('login').classList.remove('hidden');
-  $('dashboard').classList.add('hidden');
-  $('loginMsg').textContent='Access denied. This account is not registered as a MYDIGI Super Admin.';
-  $('loginMsg').classList.remove('hidden');
-  return;
- }
- $('login').classList.add('hidden');
- $('dashboard').classList.remove('hidden');
- $('logout').classList.remove('hidden');
- $('adminEmail').textContent='Signed in: '+(session.user.email||session.user.id);
- await loadCompanies();
+ if(error||data!==true){await db.auth.signOut();$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginMsg').textContent='Access denied: this account is not registered as a MYDIGI Super Admin.';$('loginMsg').classList.remove('hidden');return;}
+ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('signedIn').textContent='Signed in: '+(session.user.email||session.user.id);
+ await refreshDashboard();
 }
-async function loadCompanies(){
- const {data,error}=await db.from('companies').select('id,company_name,company_code').order('company_name');
- if(error){message('Company loading failed: '+error.message,'error');return;}
- $('company').innerHTML='<option value="">Choose a company</option>'+data.map(c=>`<option value="${c.id}">${esc(c.company_name)}${c.company_code?' · '+esc(c.company_code):''}</option>`).join('');
+async function refreshDashboard(){
+ note('dashMsg','Loading companies, members and service permissions…');
+ const [c,m,p]=await Promise.all([
+ db.from('companies').select('id,company_name,company_code').order('company_name'),
+ db.from('company_memberships').select('company_id,user_id,role'),
+ db.from('service_permissions').select('company_id,user_id,service_key,permission_level')
+ ]);
+ const err=c.error||m.error||p.error;
+ if(err){note('dashMsg','Dashboard data could not load: '+err.message+'\nCheck the platform-admin read policies and table permissions.','error');return;}
+ companies=c.data||[];memberships=m.data||[];permissionRows=(p.data||[]).filter(x=>x.permission_level!=='none');
+ $('companyCount').textContent=companies.length;$('memberCount').textContent=memberships.length;$('assignmentCount').textContent=permissionRows.length;
+ $('enabledServices').textContent=services.filter(s=>permissionRows.some(p=>p.service_key===s.key)).length;
+ note('dashMsg','Dashboard data loaded. '+companies.length+' companies · '+memberships.length+' memberships · '+permissionRows.length+' active member/service permissions.','success');
+ renderServiceCards();renderCompanyDirectory();fillCompanySelect();
 }
+function renderServiceCards(){
+ $('serviceCards').innerHTML=services.map((s,i)=>{
+ const active=permissionRows.filter(p=>p.service_key===s.key);
+ const companyCount=new Set(active.map(p=>p.company_id)).size;
+ const memberCount=new Set(active.map(p=>p.company_id+'|'+p.user_id)).size;
+ return '<article class="service"><div class="num">SERVICE 0'+(i+1)+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div><span class="pill">'+companyCount+' companies</span><span class="pill">'+memberCount+' members</span><span class="pill '+(s.ready?'ready':'pending')+'">'+(s.ready?'Workspace linked':'Workspace pending')+'</span></div><div class="actions">'+(s.ready?'<button data-open-service="'+s.url+'">Open service workspace</button>':'<button disabled title="This service page is not yet in the repository">Workspace not built yet</button>')+'<button class="secondary" data-manage-service="'+s.key+'">Manage access</button></div></article>';
+ }).join('');
+ $('serviceCards').querySelectorAll('[data-open-service]').forEach(b=>b.onclick=()=>openService(b.dataset.openService));
+ $('serviceCards').querySelectorAll('[data-manage-service]').forEach(b=>b.onclick=()=>goManage(b.dataset.manageService));
+}
+function renderCompanyDirectory(){
+ if(!companies.length){$('companyRows').innerHTML='<tr><td colspan="5">No companies found.</td></tr>';return;}
+ $('companyRows').innerHTML=companies.map(c=>{
+ const ms=memberships.filter(m=>m.company_id===c.id);
+ const assigned=[...new Set(permissionRows.filter(p=>p.company_id===c.id).map(p=>p.service_key))].map(k=>services.find(s=>s.key===k)?.name||nice(k));
+ return '<tr><td><b>'+esc(c.company_name)+'</b></td><td>'+esc(c.company_code||'—')+'</td><td>'+ms.length+'</td><td>'+esc(assigned.join(', ')||'No services assigned')+'</td><td><button class="secondary" data-manage-company="'+c.id+'">Manage members</button></td></tr>';
+ }).join('');
+ $('companyRows').querySelectorAll('[data-manage-company]').forEach(b=>b.onclick=()=>manageCompany(b.dataset.manageCompany));
+}
+function fillCompanySelect(selected=''){
+ $('company').innerHTML='<option value="">Choose a company</option>'+companies.map(c=>'<option value="'+c.id+'" '+(c.id===selected?'selected':'')+'>'+esc(c.company_name)+(c.company_code?' · '+esc(c.company_code):'')+'</option>').join('');
+}
+function goManage(key){$('accessManager').scrollIntoView({behavior:'smooth'});note('status','Choose a company and member below to manage '+nice(key)+'.');}
+function manageCompany(id){fillCompanySelect(id);loadMembers();$('accessManager').scrollIntoView({behavior:'smooth'});}
 async function loadMembers(){
- currentCompany=$('company').value;currentUser='';
- $('permissionArea').classList.add('hidden');
- if(!currentCompany){$('member').innerHTML='<option value="">Select company first</option>';return;}
- const {data,error}=await db.from('company_memberships').select('user_id,role').eq('company_id',currentCompany);
- if(error){message('Member loading failed: '+error.message,'error');return;}
- if(!data.length){$('member').innerHTML='<option value="">No members found</option>';return;}
- const ids=[...new Set(data.map(x=>x.user_id))];
- const {data:profiles}=await db.from('user_profiles').select('user_id,full_name').in('user_id',ids);
- const profileMap=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p.full_name]));
- $('member').innerHTML='<option value="">Choose a member</option>'+data.map(m=>`<option value="${m.user_id}">${esc(profileMap[m.user_id]||'Member')} · ${esc(m.role)} · ${m.user_id.slice(0,8)}</option>`).join('');
- message(data.length+' company membership(s) found.');
+ currentCompany=$('company').value;currentUser='';$('permissionArea').classList.add('hidden');
+ if(!currentCompany){$('member').innerHTML='<option value="">Select company first</option>';note('status','Choose a company and member to manage access.');return;}
+ const list=memberships.filter(m=>m.company_id===currentCompany);
+ if(!list.length){$('member').innerHTML='<option value="">No members found</option>';note('status','No members are mapped to this company yet.');return;}
+ const ids=[...new Set(list.map(m=>m.user_id))];
+ const {data:profiles,error}=await db.from('user_profiles').select('user_id,full_name').in('user_id',ids);
+ const names=Object.fromEntries((profiles||[]).map(p=>[p.user_id,p.full_name]));
+ $('member').innerHTML='<option value="">Choose a member</option>'+list.map(m=>'<option value="'+m.user_id+'">'+esc(names[m.user_id]||'Member')+' · '+esc(m.role||'member')+' · '+m.user_id.slice(0,8)+'</option>').join('');
+ note('status',list.length+' company membership(s) found.'+(error?' Names unavailable: '+error.message:''));
 }
 async function loadPermissions(){
- currentUser=$('member').value;
- if(!currentUser){$('permissionArea').classList.add('hidden');return;}
- $('permissionArea').classList.remove('hidden');
- message('Loading permissions...');
+ currentUser=$('member').value;if(!currentUser){$('permissionArea').classList.add('hidden');return;}
+ $('permissionArea').classList.remove('hidden');note('status','Loading member permissions…');
  const [s,f]=await Promise.all([
-  db.from('service_permissions').select('*').eq('company_id',currentCompany).eq('user_id',currentUser),
-  db.from('function_permissions').select('*').eq('company_id',currentCompany).eq('user_id',currentUser)
+ db.from('service_permissions').select('*').eq('company_id',currentCompany).eq('user_id',currentUser),
+ db.from('function_permissions').select('*').eq('company_id',currentCompany).eq('user_id',currentUser)
  ]);
- if(s.error||f.error){message('Permission loading failed: '+(s.error||f.error).message,'error');return;}
- serviceRows=s.data||[];functionRows=f.data||[];
- renderServices();renderFunctions();await loadAudit();
- message('Permissions loaded. Changes are saved individually.','success');
+ if(s.error||f.error){note('status','Permission loading failed: '+(s.error||f.error).message,'error');return;}
+ serviceRows=s.data||[];functionRows=f.data||[];renderPermissions();await loadAudit();note('status','Permissions loaded for selected member.','success');
 }
-function renderServices(){
- $('services').innerHTML=services.map(s=>{
-  const found=serviceRows.find(r=>r.service_key===s.key);
-  return `<div class="service"><h3>${s.name}</h3><label>Access level</label>
-  ${levelSelect(found?.permission_level||'none')}
-  <div class="small" style="margin:8px 0">No permission = access denied.</div>
-  <button data-save-service="${s.key}">Save service</button></div>`;
- }).join('');
+function renderPermissions(){
+ $('services').innerHTML=services.map(s=>{const found=serviceRows.find(r=>r.service_key===s.key);return '<div class="service"><h3>'+s.name+'</h3><label>Access level</label>'+levelSelect(found?.permission_level||'none')+'<div class="actions"><button data-save-service="'+s.key+'">Save service access</button></div></div>';}).join('');
  $('services').querySelectorAll('[data-save-service]').forEach(b=>b.onclick=()=>saveService(b.dataset.saveService,b.closest('.service').querySelector('select').value,b));
-}
-function renderFunctions(){
- $('functions').innerHTML=services.map(s=>`<div style="margin-bottom:22px"><h3>${s.name}</h3>${s.functions.map(fn=>{
-  const found=functionRows.find(r=>r.service_key===s.key&&r.function_key===fn);
-  return `<div class="function"><span>${nice(fn)}</span>${levelSelect(found?.permission_level||'inherit')}<button class="secondary" data-save-function="${s.key}|${fn}">Save</button></div>`;
- }).join('')}</div>`).join('');
- $('functions').querySelectorAll('[data-save-function]').forEach(b=>b.onclick=()=>{
-  const [service,fn]=b.dataset.saveFunction.split('|');
-  saveFunction(service,fn,b.parentElement.querySelector('select').value,b);
- });
+ $('functions').innerHTML=services.map(s=>'<div style="margin-bottom:18px"><h3>'+s.name+'</h3>'+s.functions.map(fn=>{const found=functionRows.find(r=>r.service_key===s.key&&r.function_key===fn);return '<div class="function"><span>'+nice(fn)+'</span>'+levelSelect(found?.permission_level||'inherit',true)+'<button class="secondary" data-save-function="'+s.key+'|'+fn+'">Save</button></div>';}).join('')+'</div>').join('');
+ $('functions').querySelectorAll('[data-save-function]').forEach(b=>b.onclick=()=>{const [s,f]=b.dataset.saveFunction.split('|');saveFunction(s,f,b.parentElement.querySelector('select').value,b);});
 }
 async function saveService(key,level,button){
- button.disabled=true;
- const existing=serviceRows.find(r=>r.service_key===key);
- let result;
- if(level==='none'){
-  result=await db.from('service_permissions').delete().eq('company_id',currentCompany).eq('user_id',currentUser).eq('service_key',key);
- }else{
-  result=await db.from('service_permissions').upsert({
-   company_id:currentCompany,user_id:currentUser,service_key:key,
-   permission_level:level,granted_by:(await db.auth.getUser()).data.user.id,
-   updated_at:new Date().toISOString()
-  },{onConflict:'company_id,user_id,service_key'});
- }
- button.disabled=false;
- if(result.error){message('Save failed: '+result.error.message,'error');return;}
- message('Service permission saved: '+nice(key)+' → '+level,'success');
- await loadPermissions();
+ button.disabled=true;const user=(await db.auth.getUser()).data.user;
+ let r=level==='none'?await db.from('service_permissions').delete().eq('company_id',currentCompany).eq('user_id',currentUser).eq('service_key',key):await db.from('service_permissions').upsert({company_id:currentCompany,user_id:currentUser,service_key:key,permission_level:level,granted_by:user.id,updated_at:new Date().toISOString()},{onConflict:'company_id,user_id,service_key'});
+ button.disabled=false;if(r.error){note('status','Save failed: '+r.error.message,'error');return;}
+ note('status','Saved '+nice(key)+' access: '+level+'.','success');await loadPermissions();await refreshDashboard();
 }
 async function saveFunction(service,fn,level,button){
- button.disabled=true;
- let result;
- if(level==='inherit'){
-  result=await db.from('function_permissions').delete().eq('company_id',currentCompany).eq('user_id',currentUser).eq('service_key',service).eq('function_key',fn);
- }else{
-  const user=(await db.auth.getUser()).data.user;
-  result=await db.from('function_permissions').upsert({
-   company_id:currentCompany,user_id:currentUser,service_key:service,
-   function_key:fn,permission_level:level,granted_by:user.id,updated_at:new Date().toISOString()
-  },{onConflict:'company_id,user_id,service_key,function_key'});
- }
- button.disabled=false;
- if(result.error){message('Save failed: '+result.error.message,'error');return;}
- message('Function permission saved: '+nice(fn)+' → '+level,'success');
- await loadPermissions();
+ button.disabled=true;let r;if(level==='inherit'){r=await db.from('function_permissions').delete().eq('company_id',currentCompany).eq('user_id',currentUser).eq('service_key',service).eq('function_key',fn);}else{const user=(await db.auth.getUser()).data.user;r=await db.from('function_permissions').upsert({company_id:currentCompany,user_id:currentUser,service_key:service,function_key:fn,permission_level:level,granted_by:user.id,updated_at:new Date().toISOString()},{onConflict:'company_id,user_id,service_key,function_key'});}
+ button.disabled=false;if(r.error){note('status','Save failed: '+r.error.message,'error');return;}note('status','Saved '+nice(fn)+' permission: '+level+'.','success');await loadPermissions();
 }
 async function loadAudit(){
  const {data,error}=await db.from('permission_audit_logs').select('changed_at,action,service_key,function_key,changed_by').eq('company_id',currentCompany).eq('target_user_id',currentUser).order('changed_at',{ascending:false}).limit(30);
- if(error){$('audit').innerHTML=`<tr><td colspan="5">${esc(error.message)}</td></tr>`;return;}
- $('audit').innerHTML=data.length?data.map(x=>`<tr><td>${esc(new Date(x.changed_at).toLocaleString())}</td><td>${esc(x.action)}</td><td>${esc(x.service_key||'—')}</td><td>${esc(x.function_key||'—')}</td><td>${esc(x.changed_by||'—')}</td></tr>`).join(''):'<tr><td colspan="5">No permission changes recorded yet.</td></tr>';
+ if(error){$('audit').innerHTML='<tr><td colspan="5">'+esc(error.message)+'</td></tr>';return;}
+ $('audit').innerHTML=data?.length?data.map(x=>'<tr><td>'+esc(new Date(x.changed_at).toLocaleString())+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.service_key||'—')+'</td><td>'+esc(x.function_key||'—')+'</td><td>'+esc(x.changed_by||'—')+'</td></tr>').join(''):'<tr><td colspan="5">No permission changes recorded yet.</td></tr>';
 }
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();$('loginBtn').disabled=true;
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
- $('loginBtn').disabled=false;
- if(error){$('loginMsg').textContent=error.message;$('loginMsg').classList.remove('hidden');return;}
- await checkAdmin(data.session);
-});
+window.openService=url=>window.location.href=url;window.goManage=goManage;window.manageCompany=manageCompany;
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){$('loginMsg').textContent=error.message;$('loginMsg').classList.remove('hidden');return;}await checkAdmin(data.session);});
 $('logout').onclick=async()=>{await db.auth.signOut();};
-$('company').onchange=loadMembers;
-$('member').onchange=loadPermissions;
-$('refresh').onclick=loadPermissions;
-db.auth.getSession().then(({data})=>checkAdmin(data.session));
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')checkAdmin(null);});
-</script>
-</body>
-</html>
-
+$('company').onchange=loadMembers;$('member').onchange=loadPer
