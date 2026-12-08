@@ -197,7 +197,9 @@ Accounts Team`;
       smsButton.style.cssText =
         'margin-top:10px;padding:10px 14px;background:#2463a5;color:white;';
       panel.appendChild(smsButton);
-
+      copyButton.style.display = 'inline-block';
+whatsappButton.style.display = 'inline-block';
+smsButton.style.display = 'inline-block';
       // Read debtor's phone number from the case record
       function getDebtorPhone() {
         return getValue(record, [
