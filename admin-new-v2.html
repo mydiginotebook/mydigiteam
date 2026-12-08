@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b49">
+<title>MYDIGI | Admin V2 Permission Check</title>
+<style>
+html,body{margin:0;width:100%;height:100%;font-family:system-ui,Arial;background:#f4f6fa}
+#adminFrame{display:block;width:100%;height:100vh;border:0;background:#f4f6fa}
+</style>
+</head>
+<body>
+<iframe id="adminFrame" title="MYDIGI Admin Dashboard" src="./admin-new.html"
+ sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"></iframe>
+<script>
+(function(){
+const frame=document.getElementById('adminFrame');
+frame.addEventListener('load',function(){
+ const w=frame.contentWindow, d=frame.contentDocument;
+ if(!d || !d.getElementById('app') || d.getElementById('permissionCheckDashboard')) return;
+ const style=d.createElement('style');
+ style.textContent=`
+ .permission-check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+ .permission-check-service{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fbfcfe}
+ .permission-check-service summary{cursor:pointer;font-weight:750;display:flex;justify-content:space-between;gap:10px;align-items:center}
+ .permission-check-functions{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+ .permission-check-function{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eef1f5;font-size:13px}
+ .permission-check-value{font-weight:750;color:var(--navy)}
+ @media(max-width:550px){.permission-check-function{font-size:12px}}
+ `;
+ d.head.appendChild(style);
+ const panel=d.createElement('div');
+ panel.className='panel';
+ panel.id='permissionCheckDashboard';
+ panel.innerHTML=`
+ <div class="sectionhead"><div><div class="eyebrow">Saved access verification</div><h2>Permission Check Dashboard</h2><p class="small">Select one company and one member to verify saved access. This section is read-only; make changes in Manage Member Service Access above.</p></div><button id="refreshPermissionCheck" class="secondary" type="button">Refresh check</button></div>
+ <div class="permission-check-grid">
+  <div><label for="checkCompany">1. Select Company</label><select id="checkCompany"><option value="">Choose a company</option></select></div>
+  <div><label for="checkMember">2. Select Member</label><select id="checkMember" disabled><option value="">Select company first</option></select></div>
+ </div>
+ <div id="permissionCheckMeta" class="notice">Choose a company and member to check saved permissions.</div>
+ <div id="permissionCheckResults" style="margin-top:14px"></div>`;
+ d.getElementById('accessManager').insertAdjacentElement('afterend',panel);
+
+ const injected=d.createElement('script');
+ injected.textContent=`
+ (function(){
+  function fillCompanies(selected){
+   const el=$('checkCompany');
+   const keep=selected!==undefined?selected:el.value;
+   el.innerHTML='<option value="">Choose a company</option>'+companies.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===keep?'selected':'')+'>'+esc(c.company_name)+(c.company_code?' · '+esc(c.company_code):'')+'</option>').join('');
+   fillMembers($('checkMember').value);
+  }
+  function fillMembers(selected){
+   const cid=$('checkCompany').value,el=$('checkMember');
+   if(!cid){el.innerHTML='<option value="">Select company first</option>';el.disabled=true;$('permissionCheckResults').innerHTML='';return;}
+   const list=memberships.filter(m=>m.company_id===cid);
+   el.disabled=!list.length;
+   el.innerHTML='<option value="">Choose a member</option>'+list.map(m=>{
+    const p=profiles.find(x=>x.user_id===m.user_id)||{};
+    return '<option value="'+esc(m.user_id)+'" '+(m.user_id===selected?'selected':'')+'>'+esc(p.full_name||'Unnamed account')+' · '+esc(emails[m.user_id]||'email unavailable')+' · '+nice(m.role)+'</option>';
+   }).join('');
+   if(!list.length){note('permissionCheckMeta','No members are mapped to this company.');$('permissionCheckResults').innerHTML='';}
+  }
+  async function runCheck(){
+   const cid=$('checkCompany').value,uid=$('checkMember').value;
+   if(!cid||!uid){note('permissionCheckMeta','Choose a company and member to check saved permissions.');$('permissionCheckResults').innerHTML='';return;}
+   note('permissionCheckMeta','Checking saved service and function permissions…');
+   const [sp,fp]=await Promise.all([
+    db.from('service_permissions').select('service_key,permission_level').eq('company_id',cid).eq('user_id',uid),
+    db.from('function_permissions').select('service_key,function_key,permission_level').eq('company_id',cid).eq('user_id',uid)
+   ]);
+   const error=sp.error||fp.error;
+   if(error){note('permissionCheckMeta','Could not read saved permissions: '+error.message,'error');$('permissionCheckResults').innerHTML='';return;}
+   const serviceRows=sp.data||[],functionRows=fp.data||[];
+   const member=memberships.find(m=>m.company_id===cid&&m.user_id===uid);
+   const profile=profiles.find(p=>p.user_id===uid)||{};
+   const company=companies.find(c=>c.id===cid);
+   $('permissionCheckResults').innerHTML=services.map(s=>{
+    const sr=serviceRows.find(r=>r.service_key===s.key),base=sr?.permission_level||'none';
+    const rows=s.functions.map(fn=>{
+     const override=functionRows.find(r=>r.service_key===s.key&&r.function_key===fn);
+     const effective=override?.permission_level||base;
+     return '<div class="permission-check-function"><span>'+esc(nice(fn))+(override?' <span class="small">(override)</span>':' <span class="small">(inherited)</span>')+'</span><span class="permission-check-value">'+esc(nice(effective))+'</span></div>';
+    }).join('');
+    return '<details class="permission-check-service"><summary><span>'+esc(s.name)+'</span><span class="permission-check-value">'+esc(nice(base))+'</span></summary><div class="permission-check-functions"><div class="small">Function-level access</div>'+rows+'</div></details>';
+   }).join('');
+   note('permissionCheckMeta',(company?.company_name||'Selected company')+' · '+(profile.full_name||emails[uid]||'Selected member')+' · '+nice(member?.role||'member')+' — live saved permissions shown below.','success');
+  }
+  $('checkCompany').addEventListener('change',function(){fillMembers('');$('permissionCheckResults').innerHTML='';note('permissionCheckMeta','Choose a member to check saved permissions.');});
+  $('checkMember').addEventListener('change',runCheck);
+  $('refreshPermissionCheck').addEventListener('click',runCheck);
+  const originalRefresh=window.refreshDashboard;
+  if(typeof originalRefresh==='function'){
+   window.refreshDashboard=async function(){
+    await originalRefresh();
+    fillCompanies($('checkCompany').value);
+   };
+  }
+  if(companies && companies.length) fillCompanies('');
+  else {
+   const waitForData=setInterval(function(){
+    if(companies && companies.length){clearInterval(waitForData);fillCompanies('');}
+   },300);
+   setTimeout(function(){clearInterval(waitForData);},15000);
+  }
+ })();
+ `;
+ d.body.appendChild(injected);
+});
+})();
+</script>
+</body>
+</html>
