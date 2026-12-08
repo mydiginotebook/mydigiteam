@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b49">
+<meta name="description" content="MYDIGI Corporate Portfolio — Powered by AI Agent V1. Smart Apps. Intelligent Solutions. Better Business Management.">
+<title>MYDIGI | Corporate Portfolio</title>
+<style>
+:root{
+  --navy:#142b49;--navy2:#203e61;--cream:#f7f2e8;--paper:#fffdf8;
+  --gold:#d7ad53;--gold2:#f0d58e;--ink:#1c2b3a;--muted:#687586;
+  --line:#e6dfd1;--sage:#dfe8dc;--terracotta:#b86e4e;
+  --shadow:0 18px 48px rgba(20,43,73,.10);--radius:22px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(20,43,73,.97);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(240,213,142,.22)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand strong{font-size:25px;letter-spacing:3px;color:#fff;font-weight:800}
+.brand span{font-size:10px;letter-spacing:2.3px;color:var(--gold2);font-weight:700;margin-top:6px}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;color:#e8edf4}
+.navlinks a:hover{color:var(--gold2)}
+.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 19px;font-weight:750;font-size:13px;transition:.2s}
+.navcta,.btn.gold{background:var(--gold);color:#172c45}
+.navcta:hover,.btn.gold:hover{background:var(--gold2);transform:translateY(-1px)}
+.menu{display:none;background:transparent;border:1px solid #61748b;color:#fff;border-radius:10px;padding:8px 11px}
+.hero{background:linear-gradient(125deg,#10243d 0%,#1d3b5e 65%,#294c70 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(215,173,83,.25);border-radius:50%;width:460px;height:460px;right:-120px;top:-220px}
+.hero:after{width:320px;height:320px;right:120px;top:180px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center;padding:88px 0 92px}
+.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:18px 0 12px}
+.hero-sub{font-size:clamp(16px,2vw,21px);color:#e0e8f1;max-width:650px;margin:0 0 28px}
+.hero-rule{width:76px;height:3px;background:var(--gold);margin:22px 0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn.outline{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn.outline:hover{background:rgba(255,255,255,.1)}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(240,213,142,.32);border-radius:28px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+.hero-card .mini{color:var(--gold2);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.hero-card h2{font-size:27px;line-height:1.2;margin:12px 0}
+.hero-card p{color:#d8e1eb;font-size:14px}
+.statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.stat{padding:14px;border-radius:15px;background:rgba(255,255,255,.08)}
+.stat b{display:block;color:var(--gold2);font-size:19px}
+.stat span{font-size:11px;color:#e0e8f1}
+section{padding:78px 0}
+.section-head{max-width:720px;margin-bottom:34px}
+.kicker{color:#9b762e;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:850}
+h2.section-title{font-size:clamp(30px,4vw,44px);line-height:1.13;color:var(--navy);margin:9px 0 12px;letter-spacing:-.8px}
+.section-head p{color:var(--muted);margin:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.about-panel{background:var(--paper);padding:32px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-panel h3{margin:0 0 12px;color:var(--navy);font-size:22px}
+.about-panel p{color:var(--muted);margin:0 0 12px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.value{background:#f4efe4;border-radius:14px;padding:14px;font-weight:750;color:var(--navy);font-size:13px}
+.value span{display:block;color:#8b713c;font-size:11px;font-weight:600;margin-top:3px}
+.services{background:#fffdf8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(20,43,73,.05);min-height:220px}
+.card .num{width:38px;height:38px;border-radius:12px;background:#f5ead0;color:#8a6725;display:grid;place-items:center;font-weight:900;font-size:13px}
+.card h3{color:var(--navy);font-size:19px;margin:18px 0 8px}
+.card p{color:var(--muted);font-size:13px;margin:0}
+.card .tag{display:inline-block;margin-top:16px;color:#94712e;font-size:10px;letter-spacing:1.3px;font-weight:850;text-transform:uppercase}
+.feature{background:var(--navy);color:#fff}
+.feature .kicker{color:var(--gold2)}
+.feature h2.section-title{color:#fff}
+.feature .section-head p{color:#cbd6e2}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature-box{border:1px solid rgba(240,213,142,.28);background:rgba(255,255,255,.055);padding:26px;border-radius:20px}
+.feature-box h3{color:var(--gold2);margin:0 0 8px;font-size:20px}
+.feature-box p{color:#d2dce7;font-size:14px;margin:0}
+.feature-box ul{padding-left:18px;color:#d2dce7;font-size:13px;margin:14px 0 0}
+.feature-box li{margin:6px 0}
+.pathway{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.path{border-top:2px solid var(--gold);padding:15px 12px 0}
+.path b{display:block;color:var(--gold2);font-size:13px}
+.path span{display:block;color:#d2dce7;font-size:12px;margin-top:5px}
+.contact{background:linear-gradient(135deg,#f7f2e8,#eee5d4)}
+.contact-card{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+.contact-card h2{color:var(--navy);font-size:32px;line-height:1.15;margin:0 0 10px}
+.contact-card p{color:var(--muted);margin:0}
+.contact-actions{display:flex;flex-direction:column;gap:10px;min-width:190px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy2)}
+.btn.soft{background:#f0e6d2;color:var(--navy)}
+footer{background:#0e2036;color:#d2dce7;padding:30px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.footbrand{color:#fff;font-weight:850;letter-spacing:2px}
+.foot small{color:#aab8c8}
+@media(max-width:850px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#142b49;padding:18px 22px 22px;flex-direction:column;align-items:flex-start;border-top:1px solid #41566f}
+ .navlinks.open{display:flex}.menu{display:block}.navcta{display:none}
+ .hero-inner{grid-template-columns:1fr;gap:30px;padding:64px 0}
+ .hero-card{max-width:560px}.about-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .pathway{grid-template-columns:repeat(2,1fr)}
+ .contact-card{grid-template-columns:1fr}.contact-actions{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .wrap{width:min(100% - 28px,1160px)}section{padding:58px 0}
+ .cards,.feature-grid{grid-template-columns:1fr}.card{min-height:0}
+ .hero-inner{padding:55px 0}.hero-card{padding:23px}
+ .values{grid-template-columns:1fr 1fr}.pathway{grid-template-columns:1fr 1fr}
+ .contact-card{padding:25px}.contact-actions{flex-direction:column}
+ h1{letter-spacing:-1.3px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="MYDIGI home"><strong>MYDIGI</strong><span>CORPORATE PORTFOLIO</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#about">About</a><a href="#solutions">Solutions</a><a href="#platform">MYDIGI App</a><a href="#ecosystem">Ecosystem</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="navcta" href="#contact">Connect with MYDIGI</a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-inner">
+  <div>
+   <div class="eyebrow">Powered by AI Agent V1</div>
+   <h1>MYDIGI</h1>
+   <div class="hero-rule"></div>
+   <p class="hero-sub">Smart Apps. Intelligent Solutions. Better Business Management.</p>
+   <p style="color:#cbd7e4;max-width:610px;font-size:14px">A connected digital ecosystem bringing business services, customer engagement, learning and practical technology together in one place.</p>
+   <div class="hero-actions" style="margin-top:26px">
+    <a class="btn gold" href="#solutions">Explore Solutions</a>
+    <a class="btn outline" href="#contact">Contact MYDIGI</a>
+   </div>
+  </div>
+  <aside class="hero-card">
+   <div class="mini">One connected ecosystem</div>
+   <h2>From planning to execution, make digital work for your business.</h2>
+   <p>MYDIGI brings together practical digital tools, guided services and business support designed around real working needs.</p>
+   <div class="statrow">
+    <div class="stat"><b>Smart</b><span>Digital applications</span></div>
+    <div class="stat"><b>Connected</b><span>Services and solutions</span></div>
+    <div class="stat"><b>Guided</b><span>Learning and support</span></div>
+    <div class="stat"><b>Practical</b><span>Business execution</span></div>
+   </div>
+  </aside>
+ </div>
+</section>
+<section id="about">
+ <div class="wrap">
+  <div class="about-grid">
+   <div class="section-head">
+    <div class="kicker">About MYDIGI</div>
+    <h2 class="section-title">Digital support that connects ideas with action.</h2>
+    <p>MYDIGI is being developed as a unified digital destination for business owners, customers, entrepreneurs and growth-focused partners. Its purpose is to make useful services easier to discover, access and use.</p>
+   </div>
+   <div class="about-panel">
+    <h3>Our approach</h3>
+    <p>We combine digital platforms, structured guidance, practical business solutions and learning resources so people can move forward with greater clarity.</p>
+    <div class="values">
+     <div class="value">Simple access<span>Clear digital journeys</span></div>
+     <div class="value">Useful solutions<span>Built around real needs</span></div>
+     <div class="value">Guided growth<span>Learning and handholding</span></div>
+     <div class="value">Connected services<span>One ecosystem</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="services" id="solutions">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">MYDIGI Business Solutions</div>
+   <h2 class="section-title">A portfolio of connected services.</h2>
+   <p>Explore the key solution areas within the MYDIGI ecosystem.</p>
+  </div>
+  <div class="cards">
+   <article class="card"><div class="num">01</div><h3>MYDIGI App</h3><p>A digital workspace bringing selected MYDIGI services and customer journeys together through a user-friendly experience.</p><span class="tag">Digital platform</span></article>
+   <article class="card"><div class="num">02</div><h3>MYDIGI Online Showroom</h3><p>A digital showcase concept that helps businesses present products, services and offerings to customers online.</p><span class="tag">Digital presence</span></article>
+   <article class="card"><div class="num">03</div><h3>MYDIGI Central AI Agent V1</h3><p>An AI-enabled assistance layer designed to support smarter workflows, information access and business productivity.</p><span class="tag">Intelligent assistance</span></article>
+   <article class="card"><div class="num">04</div><h3>Confident Closer</h3><p>Learning and development support focused on communication, confidence, customer engagement and practical business skills.</p><span class="tag">Skills and learning</span></article>
+   <article class="card"><div class="num">05</div><h3>CEG Construction Solutions</h3><p>Construction-focused business support and quality-assurance services, connecting planning, execution and payment assurance.</p><span class="tag">Construction solutions</span></article>
+   <article class="card"><div class="num">06</div><h3>Knowledge & Blogs</h3><p>Useful ideas, updates and learning resources to help customers, entrepreneurs and business partners make informed decisions.</p><span class="tag">Insights and resources</span></article>
+  </div>
+ </div>
+</section>
+<section class="feature" id="platform">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">MYDIGI App</div>
+   <h2 class="section-title">A central place to access MYDIGI services.</h2>
+   <p>The MYDIGI App is the public-facing product experience. It is intended to make service discovery, member access and ongoing support easier.</p>
+  </div>
+  <div class="feature-grid">
+   <div class="feature-box"><h3>For customers</h3><p>Access selected services with additional guidance and support designed to make the service journey clearer.</p><ul><li>Extended service handhold guidance</li><li>Additional revision support on eligible service packages</li><li>A clearer way to engage with MYDIGI</li></ul></div>
+   <div class="feature-box"><h3>For entrepreneurs</h3><p>Business-focused learning and professional support for owners and teams.</p><ul><li>Strategic session for owner and team</li><li>Professional skill-training courses</li><li>Business-to-business service access</li></ul></div>
+   <div class="feature-box"><h3>For influencers & channel partners</h3><p>Guidance for people interested in building an audience, developing an offer and exploring monetisation.</p><ul><li>Niche-aligned monetisation learning</li><li>Practical growth guidance</li><li>Partner opportunity exploration</li></ul></div>
+   <div class="feature-box"><h3>For growing businesses</h3><p>Digital tools and structured support to improve visibility, customer communication and execution.</p><ul><li>Digital presence and showroom concepts</li><li>Organised customer workflows</li><li>Connected business solutions</li></ul></div>
+  </div>
+  <div class="pathway">
+   <div class="path"><b>Discover</b><span>Explore services and solutions</span></div>
+   <div class="path"><b>Log in</b><span>Access the MYDIGI member journey</span></div>
+   <div class="path"><b>Engage</b><span>Connect with relevant support</span></div>
+   <div class="path"><b>Grow</b><span>Use tools, learning and guidance</span></div>
+  </div>
+ </div>
+</section>
+<section id="ecosystem">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">The MYDIGI ecosystem</div>
+   <h2 class="section-title">Different capabilities. One connected direction.</h2>
+   <p>Each solution area has a distinct role while contributing to a broader digital and business-support ecosystem.</p>
+  </div>
+  <div class="about-grid">
+   <div class="about-panel">
+    <h3>Business and digital enablement</h3>
+    <p>From online presentation to business workflows, MYDIGI aims to help organisations communicate better, organise work and access relevant services.</p>
+    <p>Solutions are developed progressively, with a focus on usability, practical value and responsible access to information.</p>
+   </div>
+   <div class="about-panel">
+    <h3>Learning, confidence and execution</h3>
+    <p>Through Confident Closer and related learning initiatives, the ecosystem also supports skill development, customer communication and business confidence.</p>
+    <p>CEG Construction Solutions extends this practical approach into construction-related quality and payment assurance workflows.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="contact-card">
+   <div>
+    <div class="kicker">Connect with MYDIGI</div>
+    <h2>Let's build a smarter way forward.</h2>
+    <p>For service enquiries, business discussions, learning opportunities and partnership conversations, connect with the MYDIGI team.</p>
+    <p style="margin-top:13px;color:#142b49;font-weight:800">WhatsApp: +91 78945 31187</p>
+   </div>
+   <div class="contact-actions">
+    <a class="btn navy" href="https://wa.me/917894531187?text=Hello%20MYDIGI%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn soft" href="#home">Back to top</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <div><div class="footbrand">MYDIGI</div><small>Corporate Portfolio · Powered by AI Agent V1</small></div>
+  <small>Smart Apps. Intelligent Solutions. Better Business Management.</small>
+ </div>
+</footer>
+<script>
+(function(){
+ const btn=document.getElementById('menuBtn');
+ const nav=document.getElementById('navlinks');
+ if(btn&&nav){
+  btn.addEventListener('click',function(){
+   const open=nav.classList.toggle('open');
+   btn.setAttribute('aria-expanded',String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+   a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+  });
+ }
+})();
+</script>
+</body>
+</html>
