@@ -63,6 +63,4 @@ $('aiWhatsApp').onclick=()=>{
 };
 db.auth.getSession().then(({data})=>start(data.session));db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;showLogin()}});
 </script>
-<script src="payment-followup-ai.js"></script>
-</body>
-</html>
+<script src="payment-followup-ai.js?v=4"></script>
