@@ -111,6 +111,17 @@ footer{background:#0e2036;color:#d2dce7;padding:30px 0}
  .contact-card{padding:25px}.contact-actions{flex-direction:column}
  h1{letter-spacing:-1.3px}
 }
+
+.link-hub{background:#fffdf8;padding:65px 0}
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.link-card{background:#fff;border:1px solid #e8dfce;border-radius:18px;padding:25px;box-shadow:0 8px 25px rgba(20,43,73,.07)}
+.link-card h3{color:#142b49;font-size:19px;margin:0 0 12px}
+.link-card p{color:#687386;font-size:14px;line-height:1.6}
+.link-card a{display:inline-block;margin-top:12px;background:#142b49;color:#fff;padding:11px 17px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:700}
+.link-card a:hover{background:#b58b3b}
+@media(max-width:850px){.link-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.link-grid{grid-template-columns:1fr}}
+  
 </style>
 </head>
 <body>
@@ -231,7 +242,38 @@ footer{background:#0e2036;color:#d2dce7;padding:30px 0}
   </div>
  </div>
 </section>
-<section class="contact" id="contact">
+
+<section class="link-hub" id="explore">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">EXPLORE MYDIGI</div>
+   <h2 class="section-title">Everything Connected. One Place.</h2>
+   <p>Explore the MYDIGI ecosystem through these three official destinations.</p>
+  </div>
+
+  <div class="link-grid">
+   <article class="link-card">
+    <h3>MYDIGI Welcome Website</h3>
+    <p>Discover MYDIGI services and membership benefits.</p>
+    <a href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/?v=20261203" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+   </article>
+
+   <article class="link-card">
+    <h3>MYDIGI Online Showroom</h3>
+    <p>Explore our digital showroom and business offerings.</p>
+    <a href="https://mydiginotebook.github.io/mydigi-showroom/" target="_blank" rel="noopener noreferrer">Explore Showroom ↗</a>
+   </article>
+
+   <article class="link-card">
+    <h3>MYDIGI App</h3>
+    <p>Enter the MYDIGI digital workspace.</p>
+    <a href="https://mydiginotebook.github.io/mydigiteam/" target="_blank" rel="noopener noreferrer">Open MYDIGI App ↗</a>
+   </article>
+  </div>
+ </div>
+</section>
+  
+  <section class="contact" id="contact">
  <div class="wrap">
   <div class="contact-card">
    <div>
