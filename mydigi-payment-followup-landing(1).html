@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b49">
+<title>MYDIGI Payment Follow-up | Free Demo</title>
+<style>
+:root{--navy:#142b49;--navy2:#203d61;--gold:#e0b653;--cream:#fbf7ee;--ink:#182536;--muted:#657386;--white:#fff;--line:#e9e2d5;--green:#23865b;--pale:#f1eadb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{width:min(1080px,92%);margin:auto}
+header{background:var(--navy);color:white;padding:16px 0;border-bottom:3px solid var(--gold)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:2px;font-size:21px}
+.brand small{display:block;color:#e7c875;font-size:10px;letter-spacing:2.5px;margin-top:2px}
+.login{font-size:13px;text-decoration:none;border:1px solid #8c9caf;border-radius:30px;padding:9px 15px}
+.hero{padding:48px 0 42px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:white}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.eyebrow{color:#f0cf7c;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,55px);line-height:1.08;margin:13px 0 16px;letter-spacing:-1.4px}
+.hero p{font-size:18px;color:#e5ebf1;max-width:570px;margin:0 0 20px}
+.cta{display:inline-block;background:var(--gold);color:#17283d;text-decoration:none;font-weight:800;padding:14px 21px;border-radius:9px;box-shadow:0 7px 18px #0003}
+.free-note{display:inline-flex;align-items:center;gap:7px;background:#e8f5ed;color:#145c3b;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;margin:0 0 16px}
+.note{font-size:12px;color:#d4dce6;margin-top:11px}
+.phone-wrap{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
+.phone{width:min(300px,100%);background:#101d2d;border:8px solid #0b1725;border-radius:30px;padding:10px;box-shadow:0 22px 50px #0005}
+.screen{background:#f6f8fa;border-radius:19px;padding:14px;color:#1d2a3a;min-height:375px}
+.screen-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#617084;margin-bottom:14px}
+.screen-title{font-weight:800;font-size:17px;margin-bottom:3px}
+.screen-sub{font-size:10px;color:#728094;margin-bottom:13px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.stat div{background:white;border:1px solid #e5eaf0;border-radius:9px;padding:9px}
+.stat b{display:block;font-size:18px;color:var(--navy)}
+.stat span{font-size:10px;color:#68788a}
+.case{background:white;border:1px solid #e5eaf0;border-radius:10px;padding:10px;margin:8px 0}
+.case strong{font-size:12px}
+.case p{font-size:10px;color:#6b7888;margin:4px 0}
+.tag{display:inline-block;background:#fff1cf;color:#785510;border-radius:20px;padding:3px 7px;font-size:9px;font-weight:700}
+.preview-label{font-size:10px;color:#a06d16;text-align:center;margin-top:8px;font-weight:700}
+.ai-card{width:min(300px,100%);background:#fff;border:1px solid #dfe5eb;border-radius:18px;padding:15px;color:var(--ink);box-shadow:0 12px 30px #0002}
+.ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ai-head b{color:var(--navy);font-size:13px}
+.ai-pill{background:#e9f1fb;color:#244d7b;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800}
+.tone{display:flex;gap:5px;margin:9px 0}
+.tone span{border:1px solid #dce3eb;border-radius:20px;padding:4px 8px;font-size:9px;color:#536275}
+.tone .selected{background:#f8edcf;border-color:#e5c36d;color:#775716;font-weight:800}
+.message{background:#f6f8fa;border:1px solid #e6ebf0;border-radius:10px;padding:11px;font-size:11px;color:#465569}
+.human-note{font-size:10px;color:#68788a;margin:10px 0 0}
+section{padding:47px 0}
+.section-title{text-align:center;color:var(--navy);font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 10px}
+.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 27px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.benefit{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.num{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#f7edcf;color:#775716;font-weight:800;margin-bottom:11px}
+.benefit h3{color:var(--navy);font-size:17px;margin:0 0 7px}
+.benefit p{color:var(--muted);font-size:14px;margin:0}
+.steps{background:var(--pale)}
+.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:stretch}
+.step{background:white;border:1px solid var(--line);border-radius:12px;padding:15px 11px;text-align:center;position:relative}
+.step .n{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--navy);color:white;font-size:11px;font-weight:800}
+.step b{display:block;color:var(--navy);font-size:12px;margin:5px 0}
+.step span{font-size:11px;color:var(--muted)}
+.step small{display:block;color:#9a711e;font-size:9px;font-weight:800;margin-top:7px;letter-spacing:.5px}
+.trust{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.trust-inner{display:flex;justify-content:center;align-items:center;gap:14px;text-align:center;flex-wrap:wrap}
+.trust-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f7edcf;color:#775716;font-weight:900}
+.trust strong{display:block;color:var(--navy);font-size:15px}
+.trust span{font-size:12px;color:var(--muted)}
+.pricing{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;max-width:720px;margin:auto}
+.free-badge{display:inline-block;background:#e8f5ed;color:#145c3b;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:900;letter-spacing:.7px}
+.pricing h2{color:var(--navy);font-size:26px;margin:12px 0 6px}
+.pricing p{color:var(--muted);margin:0 auto 16px;max-width:560px;font-size:14px}
+.final{background:var(--navy);color:white;text-align:center;padding:44px 0}
+.final h2{font-size:clamp(25px,4vw,36px);margin:0 0 10px}
+.final p{color:#d8e0e9;margin:0 auto 20px;max-width:620px}
+.final .cta{margin-bottom:8px}
+.final .note{color:#d4dce6}
+footer{background:#0d1d30;color:#b9c5d2;text-align:center;padding:17px;font-size:11px}
+footer a{color:#e8c46f}
+@media(max-width:800px){.hero{padding:37px 0 32px}.hero-grid{grid-template-columns:1fr;gap:26px}.hero p{font-size:16px}.visuals{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}.phone,.ai-card{width:100%}.screen{min-height:350px}.benefits{grid-template-columns:1fr}.workflow{grid-template-columns:1fr 1fr}.step:last-child{grid-column:1/-1}.head{align-items:flex-start}.brand{font-size:18px}}
+@media(max-width:420px){.visuals{grid-template-columns:1fr}.phone{max-width:290px}.ai-card{max-width:290px;margin:auto}.workflow{gap:7px}.step{padding:13px 8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap head">
+  <div class="brand">MYDIGI<small>PAYMENT FOLLOW-UP</small></div>
+  <a class="login" href="https://mydiginotebook.github.io/mydigiteam/">Existing user? Login</a>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="wrap hero-grid">
+   <div>
+    <div class="eyebrow">Organised payment follow-up for your business</div>
+    <h1>Payment late aa raha hai?<br>Follow-up ko organised banaiye.</h1>
+    <p>Customer se kitna lena hai, kab follow-up karna hai aur payment kab mila — apne payment cases ko ek structured process mein track karein.</p>
+    <div class="free-note">✓ COMPLETELY FREE DEMO · No payment for the demo</div><br>
+    <a class="cta" href="https://wa.me/917894531187?text=Hi%20MYDIGI%2C%20mujhe%20Payment%20Follow-up%20app%20ka%20FREE%20DEMO%20chahiye.">WhatsApp par FREE DEMO maangein&nbsp; →</a>
+    <div class="note">Pehle demo dekhein, workflow samjhein, phir aage ka faisla karein.</div>
+   </div>
+   <div class="visuals">
+    <div class="phone-wrap">
+     <div>
+      <div class="phone"><div class="screen">
+       <div class="screen-top"><b>MYDIGI APP</b><span>Sample workspace</span></div>
+       <div class="screen-title">Payment Follow-up</div>
+       <div class="screen-sub">Illustrative preview · Dummy data</div>
+       <div class="stat">
+        <div><b>08</b><span>Open cases</span></div>
+        <div><b>₹42,500</b><span>Sample amount due</span></div>
+       </div>
+       <div class="case"><strong>ABC Traders</strong><p>Invoice: DEMO-001 · Due: 10 Dec</p><span class="tag">Reminder draft ready</span></div>
+       <div class="case"><strong>Sample Customer 02</strong><p>Invoice: DEMO-002 · Follow-up due</p><span class="tag">Follow-up pending</span></div>
+       <div class="case"><strong>Sample Customer 03</strong><p>Invoice: DEMO-003 · Partial payment</p><span class="tag">Progress updated</span></div>
+       <div class="preview-label">DESIGNED PREVIEW — NOT A LIVE APP SCREENSHOT</div>
+      </div></div>
+     </div>
+    </div>
+    <div class="ai-card">
+     <div class="ai-head"><b>MYDIGI AI Agent – V1</b><span class="ai-pill">DRAFT ASSIST</span></div>
+     <div style="font-size:11px;color:#69788a">Choose a reminder tone</div>
+     <div class="tone"><span>Gentle</span><span class="selected">Normal</span><span>Firm</span></div>
+     <div class="message">Hello, this is a gentle reminder regarding your pending payment for the invoice. Kindly share an update on the expected payment date. Thank you.</div>
+     <p class="human-note"><b>Human review:</b> AI prepares the draft. You read it, edit if needed, and send it yourself through WhatsApp/SMS.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="wrap">
+   <h2 class="section-title">Make payment follow-up more structured</h2>
+   <p class="lead">Keep the key work organised without depending only on scattered chats or memory.</p>
+   <div class="benefits">
+    <article class="benefit"><div class="num">01</div><h3>Record payment cases</h3><p>Keep customer, invoice, amount due and due date details organised in one workflow.</p></article>
+    <article class="benefit"><div class="num">02</div><h3>Prepare better reminders</h3><p>MYDIGI AI Agent – V1 helps prepare a reminder draft. Choose a tone, then review and edit the message yourself.</p></article>
+    <article class="benefit"><div class="num">03</div><h3>Track what happens next</h3><p>Record customer responses, follow-up notes, payment updates and closure status.</p></article>
+   </div>
+  </div>
+ </section>
+ <section class="steps">
+  <div class="wrap">
+   <h2 class="section-title">One process. Five clear levels.</h2>
+   <p class="lead">A structured follow-up journey — from recording a payment case to verifying and closing it.</p>
+   <div class="workflow">
+    <div class="step"><div class="n">01</div><b>REGISTER</b><span>Record customer, invoice and due details</span><small>START THE CASE</small></div>
+    <div class="step"><div class="n">02</div><b>PREPARE</b><span>Prepare a suitable reminder draft</span><small>AI-ASSISTED DRAFT</small></div>
+    <div class="step"><div class="n">03</div><b>COMMUNICATE</b><span>Review and send the message yourself</span><small>USER CONTROLLED</small></div>
+    <div class="step"><div class="n">04</div><b>MONITOR</b><span>Update response and follow-up progress</span><small>TRACK UPDATES</small></div>
+    <div class="step"><div class="n">05</div><b>VERIFY &amp; CLOSE</b><span>Verify payment and update final status</span><small>COMPLETE THE CASE</small></div>
+   </div>
+  </div>
+ </section>
+ <section class="trust">
+  <div class="wrap trust-inner">
+   <div class="trust-mark">MY</div>
+   <div><strong>MYDIGI · Bhubaneswar</strong><span>Founded by Tapas Kumar Sahu · 25+ years of professional experience</span></div>
+  </div>
+ </section>
+ <section>
+  <div class="wrap">
+   <div class="pricing">
+    <span class="free-badge">100% FREE DEMO</span>
+    <h2>See it before you decide.</h2>
+    <p>Request a completely free demonstration of the MYDIGI Payment Follow-up workflow. No payment is required for the demo. Any service plan or pricing can be discussed separately after you understand the offering.</p>
+    <a class="cta" href="https://wa.me/917894531187?text=Hi%20MYDIGI%2C%20mujhe%20Payment%20Follow-up%20app%20ka%20FREE%20DEMO%20chahiye.">Request My Free Demo</a>
+   </div>
+  </div>
+ </section>
+ <section class="final">
+  <div class="wrap">
+   <h2>Ready to organise your payment follow-ups?</h2>
+   <p>WhatsApp MYDIGI and request your completely free demo.</p>
+   <a class="cta" href="https://wa.me/917894531187?text=Hi%20MYDIGI%2C%20mujhe%20Payment%20Follow-up%20app%20ka%20FREE%20DEMO%20chahiye.">WhatsApp: FREE DEMO</a>
+   <div class="note">+91 78945 31187</div>
+  </div>
+ </section>
+</main>
+<footer>MYDIGI · Powered by MYDIGI AI Agent – V1<br>AI prepares reminder drafts; you review, edit and send manually.<br><a href="https://mydiginotebook.github.io/mydigiteam/">Existing user login</a></footer>
+</body>
+</html>
