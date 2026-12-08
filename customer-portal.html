@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
 const SUPABASE_URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwiaWF0IjoxNzk2Mjc4MDgwLCJleHAiOjIxMTE4NTQwODB9._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzgwODAsImV4cCI6MjExMTg1NDA4MH0._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY),$=id=>document.getElementById(id);
 const serviceDefs=[
  {key:'project_management',name:'Project Management',desc:'Projects, site activity, daily progress and team coordination.',functions:['site_activity','purchase_details','material_in_out','damage_returns','bills_payments'],route:'mydigiteam-index-site-activity.html'},
