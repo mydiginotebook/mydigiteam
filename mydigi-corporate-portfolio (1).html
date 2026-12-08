@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b49">
+<meta name="description" content="MYDIGI — Construction Management and Business Automation. A team of experts led by Tapas Kumar Sahu.">
+<title>MYDIGI | Corporate Portfolio</title>
+<style>
+:root{--navy:#142b49;--navy2:#203e61;--cream:#f7f2e8;--paper:#fffdf8;--gold:#d7ad53;--gold2:#f0d58e;--ink:#1c2b3a;--muted:#687586;--line:#e6dfd1;--sage:#e7eee4;--shadow:0 18px 48px rgba(20,43,73,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(20,43,73,.97);backdrop-filter:blur(12px);color:white;border-bottom:1px solid rgba(240,213,142,.2)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;flex-direction:column;line-height:1}.brand strong{font-size:25px;letter-spacing:3px}.brand span{font-size:9px;letter-spacing:2px;color:var(--gold2);font-weight:800;margin-top:7px}.navlinks{display:flex;gap:20px;font-size:12px;color:#e8edf4}.navlinks a:hover{color:var(--gold2)}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 19px;font-weight:800;font-size:13px;transition:.2s}.navcta,.btn.gold{background:var(--gold);color:#172c45}.navcta:hover,.btn.gold:hover{background:var(--gold2);transform:translateY(-1px)}.menu{display:none;background:transparent;border:1px solid #61748b;color:white;border-radius:10px;padding:8px 11px}
+.hero{background:linear-gradient(125deg,#10243d,#1d3b5e 65%,#294c70);color:white;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(215,173,83,.23);border-radius:50%;width:470px;height:470px;right:-150px;top:-250px}.hero:after{width:310px;height:310px;right:120px;top:210px}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:78px 0 72px}.eyebrow,.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:850}.eyebrow{color:var(--gold2)}h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-2.5px;margin:18px 0 10px}.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.18;margin:0;color:#fff}.hero-rule{width:76px;height:3px;background:var(--gold);margin:22px 0}.hero-sub{font-size:clamp(16px,2vw,20px);color:#e0e8f1;max-width:640px;margin:0 0 14px}.leader{font-size:15px;color:#f7e8c2;font-weight:800;margin:18px 0 0}.hero-copy{font-size:14px;color:#cbd7e4;max-width:620px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.outline{border:1px solid rgba(255,255,255,.55);color:white}.btn.outline:hover{background:rgba(255,255,255,.1)}.hero-panel{background:rgba(255,255,255,.08);border:1px solid rgba(240,213,142,.34);border-radius:26px;padding:27px;box-shadow:0 24px 70px rgba(0,0,0,.16)}.hero-panel .mini{font-size:10px;letter-spacing:2px;color:var(--gold2);font-weight:850;text-transform:uppercase}.hero-panel h3{font-size:24px;line-height:1.25;margin:12px 0}.hero-panel p{font-size:13px;color:#d8e1eb;margin:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}.stat{padding:13px;border-radius:13px;background:rgba(255,255,255,.08)}.stat b{display:block;color:var(--gold2);font-size:22px;line-height:1.2}.stat span{font-size:10px;color:#e0e8f1}
+section{padding:72px 0}.link-hub{background:#fffdf8;padding:42px 0 50px;border-bottom:1px solid var(--line)}.section-head{max-width:760px;margin-bottom:30px}.kicker{color:#98732e}.section-title{font-size:clamp(29px,4vw,43px);line-height:1.13;color:var(--navy);margin:8px 0 12px;letter-spacing:-.8px}.section-head p{color:var(--muted);margin:0}.link-hub .section-head{text-align:center;margin:0 auto 25px}.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.link-card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 25px rgba(20,43,73,.06);display:flex;flex-direction:column;align-items:flex-start}.link-card h3{color:var(--navy);font-size:18px;margin:0 0 7px}.link-card p{color:var(--muted);font-size:13px;margin:0;flex:1}.link-card a{display:inline-block;margin-top:16px;background:var(--navy);color:white;padding:10px 16px;border-radius:25px;font-size:12px;font-weight:800}.link-card a:hover{background:#9b762e}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.panel{background:var(--paper);padding:29px;border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;color:var(--navy);font-size:21px}.panel p{color:var(--muted);font-size:14px;margin:0 0 10px}.leader-card{background:var(--navy);color:white;border-radius:22px;padding:30px}.leader-card .kicker{color:var(--gold2)}.leader-card h3{font-size:27px;line-height:1.2;margin:10px 0}.leader-card p{color:#d5dfeb;font-size:14px;margin:0}.leader-card .role{display:inline-block;color:var(--gold2);font-size:11px;font-weight:850;letter-spacing:1px;text-transform:uppercase;margin-top:17px}
+.divisions{background:#fffdf8}.division-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.division{border:1px solid var(--line);background:white;border-radius:21px;padding:27px;box-shadow:0 9px 28px rgba(20,43,73,.05)}.division .number{font-size:11px;color:#9b762e;letter-spacing:1.7px;font-weight:900}.division h3{font-size:23px;color:var(--navy);margin:8px 0}.division p{font-size:13px;color:var(--muted);margin:0 0 13px}.division ul{padding-left:18px;margin:0;color:#435367;font-size:13px}.division li{margin:6px 0}
+.numbers{background:var(--navy);color:white}.numbers .section-title{color:white}.numbers .section-head p{color:#d1dce8}.number-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.number-card{padding:22px 16px;border:1px solid rgba(240,213,142,.28);background:rgba(255,255,255,.055);border-radius:17px}.number-card b{display:block;color:var(--gold2);font-size:30px;line-height:1.1}.number-card span{display:block;color:#e0e8f1;font-size:12px;margin-top:8px}.service-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.service-box{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:25px}.service-box h3{color:var(--navy);margin:0 0 8px;font-size:20px}.service-box .count{font-size:31px;font-weight:900;color:#9b762e}.service-box p{font-size:13px;color:var(--muted);margin:0}
+.markets{background:#fffdf8}.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.market{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.market h3{color:var(--navy);margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#f2ecdf;color:#46566a;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}
+.journey{background:var(--sage)}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.step{border-top:3px solid var(--gold);padding:13px 10px 0}.step b{display:block;color:var(--navy);font-size:13px}.step span{font-size:11px;color:#566475;display:block;margin-top:5px}
+.contact{background:linear-gradient(135deg,#f7f2e8,#eee5d4)}.contact-card{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}.contact-card h2{color:var(--navy);font-size:31px;line-height:1.15;margin:0 0 10px}.contact-card p{color:var(--muted);margin:0}.contact-actions{display:flex;flex-direction:column;gap:10px;min-width:190px}.btn.navy{background:var(--navy);color:white}.btn.navy:hover{background:var(--navy2)}.btn.soft{background:#f0e6d2;color:var(--navy)}footer{background:#0e2036;color:#d2dce7;padding:27px 0}.foot{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.footbrand{color:white;font-weight:900;letter-spacing:2px}.foot small{color:#aab8c8}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#142b49;padding:18px 22px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navcta{display:none}.hero-inner{grid-template-columns:1fr;gap:25px;padding:58px 0}.hero-panel{max-width:600px}.link-grid{grid-template-columns:1fr 1fr}.number-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}section{padding:55px 0}.hero-inner{padding:52px 0}.link-grid,.division-grid,.intro-grid,.service-split,.market-grid{grid-template-columns:1fr}.link-hub{padding:38px 0}.number-grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.contact-card{grid-template-columns:1fr;padding:24px}.contact-actions{flex-direction:column}.hero-panel{padding:22px}h1{letter-spacing:-1.5px}.section-title{font-size:31px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="MYDIGI home"><strong>MYDIGI</strong><span>CORPORATE PORTFOLIO</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#about">About</a><a href="#divisions">Divisions</a><a href="#services">Services</a><a href="#markets">Industries</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="navcta" href="https://mydiginotebook.github.io/mydigiteam/">Enter MYDIGI App</a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-inner">
+  <div>
+   <div class="eyebrow">A connected business solutions ecosystem</div>
+   <h1>MYDIGI</h1>
+   <h2>Construction Management<br>&amp; Business Automation</h2>
+   <div class="hero-rule"></div>
+   <p class="hero-sub">Two business divisions. One integrated ecosystem.</p>
+   <p class="leader">A Team of Experts Led by Tapas Kumar Sahu</p>
+   <p class="hero-copy">Bringing professional experience, multidisciplinary expertise and technology-driven solutions together to help businesses plan, manage, improve and grow.</p>
+   <div class="hero-actions">
+    <a class="btn gold" href="#explore">Explore MYDIGI</a>
+    <a class="btn outline" href="#contact">Discuss Your Requirements</a>
+   </div>
+  </div>
+  <aside class="hero-panel">
+   <div class="mini">Professional expertise · Practical solutions</div>
+   <h3>From business challenges to clear, actionable solutions.</h3>
+   <p>Explore the MYDIGI ecosystem, discover relevant services and connect with the team for your next step.</p>
+   <div class="stats">
+    <div class="stat"><b>25+ Years</b><span>Professional experience</span></div>
+    <div class="stat"><b>45+</b><span>Business problems addressed</span></div>
+    <div class="stat"><b>23</b><span>Live services</span></div>
+    <div class="stat"><b>2</b><span>Integrated business divisions</span></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section class="link-hub" id="explore">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">Explore MYDIGI</div>
+   <h2 class="section-title">Everything Connected. One Place.</h2>
+   <p>Visit the three official MYDIGI destinations to understand the ecosystem, explore services and access the digital workspace.</p>
+  </div>
+  <div class="link-grid">
+   <article class="link-card"><h3>MYDIGI Welcome Website</h3><p>Discover the MYDIGI ecosystem, service areas and membership benefits.</p><a href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/?v=20261203" target="_blank" rel="noopener noreferrer">Visit Welcome Website ↗</a></article>
+   <article class="link-card"><h3>MYDIGI Online Showroom</h3><p>Explore the catalogue of live services, offerings and business solutions.</p><a href="https://mydiginotebook.github.io/mydigi-showroom/" target="_blank" rel="noopener noreferrer">Explore Showroom ↗</a></article>
+   <article class="link-card"><h3>MYDIGI App</h3><p>Enter the MYDIGI digital workspace and access the app experience.</p><a href="https://mydiginotebook.github.io/mydigiteam/" target="_blank" rel="noopener noreferrer">Open MYDIGI App ↗</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap intro-grid">
+  <div class="section-head">
+   <div class="kicker">About MYDIGI</div>
+   <h2 class="section-title">Expertise, coordination and technology — working together.</h2>
+   <p>MYDIGI brings two complementary business divisions together under one connected corporate ecosystem. We focus on understanding practical requirements and connecting people with relevant professional services, digital tools and guided support.</p>
+  </div>
+  <div class="leader-card">
+   <div class="kicker">Leadership</div>
+   <h3>A Team of Experts<br>Led by Tapas Kumar Sahu</h3>
+   <p>MYDIGI is led by Tapas Kumar Sahu, Graduate Civil Engineer, bringing a professional foundation in construction and a wider focus on business solutions, digital enablement and execution support.</p>
+   <span class="role">Founder &amp; Team Lead</span>
+  </div>
+ </div>
+</section>
+
+<section class="divisions" id="divisions">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Our business architecture</div><h2 class="section-title">Two divisions. Complementary capabilities.</h2><p>Our portfolio is organised around two clear business divisions, making it easier to identify the right expertise for each requirement.</p></div>
+  <div class="division-grid">
+   <article class="division"><div class="number">DIVISION 01</div><h3>Construction Management</h3><p>Coordinated professional support across planning, design, project execution and construction-related assurance.</p><ul><li>Construction planning and management</li><li>Architecture, design and 2D/3D visualisation</li><li>Project monitoring and coordination</li><li>Quality assurance and technical support</li><li>Building materials and procurement support</li><li>Remote PMC and project assistance</li></ul></article>
+   <article class="division"><div class="number">DIVISION 02</div><h3>Business Automation</h3><p>Digital and professional solutions that help businesses organise operations, reach customers and improve execution.</p><ul><li>ERP and business management solutions</li><li>Digital marketing and lead generation</li><li>Payment assurance and follow-up workflows</li><li>Business process automation and AI applications</li><li>Online business services and digital tools</li><li>Skill training, coaching and bootcamps</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="numbers" id="services">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Our portfolio at a glance</div><h2 class="section-title">Experience and a growing service ecosystem.</h2><p>These figures communicate the breadth of experience and the current live service portfolio.</p></div>
+  <div class="number-grid">
+   <div class="number-card"><b>25+ Years</b><span>Professional experience</span></div>
+   <div class="number-card"><b>45+</b><span>Business problems addressed</span></div>
+   <div class="number-card"><b>23</b><span>Live services in the portfolio</span></div>
+   <div class="number-card"><b>2</b><span>Business divisions</span></div>
+  </div>
+  <div class="service-split" style="margin-top:18px">
+   <div class="service-box"><div class="count">19</div><h3>Professional Services</h3><p>Professional and business-support services presented through the MYDIGI service ecosystem and Online Showroom.</p></div>
+   <div class="service-box"><div class="count">4</div><h3>App-based Services</h3><p>Digital services delivered through the MYDIGI App experience. App capabilities are introduced progressively as they become ready.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="markets" id="markets">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Industries and people we support</div><h2 class="section-title">Solutions across different business environments.</h2><p>Our capabilities are relevant to the following sectors and professional groups. This describes our target markets, not a claim that every sector is already a client.</p></div>
+  <div class="market-grid">
+   <div class="market"><h3>Construction Management</h3><div class="chips"><span class="chip">Real estate &amp; property</span><span class="chip">Construction &amp; infrastructure</span><span class="chip">Architecture &amp; engineering</span><span class="chip">Building materials</span><span class="chip">Interior design &amp; renovation</span><span class="chip">Civil contracting</span><span class="chip">Industrial &amp; commercial projects</span></div></div>
+   <div class="market"><h3>Business Automation</h3><div class="chips"><span class="chip">Manufacturing</span><span class="chip">Wholesale &amp; distribution</span><span class="chip">Retail &amp; e-commerce</span><span class="chip">Professional services</span><span class="chip">Education &amp; training</span><span class="chip">Healthcare &amp; services</span><span class="chip">Hospitality &amp; tourism</span><span class="chip">Agriculture &amp; food</span><span class="chip">Startups &amp; enterprises</span></div></div>
+   <div class="market"><h3>Who benefits — Construction</h3><div class="chips"><span class="chip">Builders &amp; developers</span><span class="chip">Civil engineers &amp; architects</span><span class="chip">Contractors</span><span class="chip">Project owners</span><span class="chip">Building-material dealers</span><span class="chip">Interior designers</span></div></div>
+   <div class="market"><h3>Who benefits — Business</h3><div class="chips"><span class="chip">Business owners</span><span class="chip">SMEs &amp; enterprises</span><span class="chip">Manufacturers &amp; distributors</span><span class="chip">Retailers &amp; wholesalers</span><span class="chip">Consultants &amp; educators</span><span class="chip">Home businesses &amp; startups</span><span class="chip">Influencers &amp; channel partners</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="journey" id="journey">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">The MYDIGI approach</div><h2 class="section-title">From a business problem to a practical next step.</h2><p>A clear journey helps visitors understand where to begin and how to engage with the right part of the ecosystem.</p></div>
+  <div class="steps">
+   <div class="step"><b>01 · Problem</b><span>Identify the challenge or goal</span></div>
+   <div class="step"><b>02 · Domain</b><span>Choose the relevant division</span></div>
+   <div class="step"><b>03 · Solution</b><span>Find a suitable approach</span></div>
+   <div class="step"><b>04 · Service</b><span>Explore the service offering</span></div>
+   <div class="step"><b>05 · Demonstration</b><span>Review the website, showroom or app</span></div>
+   <div class="step"><b>06 · Action</b><span>Log in, enquire or discuss collaboration</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="contact-card">
+   <div><div class="kicker">Connect with MYDIGI</div><h2>Let's find the right way forward.</h2><p>For service enquiries, business discussions, enterprise requirements, learning opportunities and channel partner conversations, connect with the MYDIGI team.</p><p style="margin-top:13px;color:#142b49;font-weight:850">WhatsApp: +91 78945 31187</p></div>
+   <div class="contact-actions"><a class="btn navy" href="https://wa.me/917894531187?text=Hello%20MYDIGI%2C%20I%20would%20like%20to%20discuss%20a%20business%20requirement." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="btn soft" href="https://mydiginotebook.github.io/mydigiteam/" target="_blank" rel="noopener noreferrer">Enter MYDIGI App</a></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><div class="footbrand">MYDIGI</div><small>Corporate Portfolio · Construction Management &amp; Business Automation</small></div><small>Explore. Solve. Automate. Grow.</small></div></footer>
+<script>
+(function(){const btn=document.getElementById('menuBtn');const nav=document.getElementById('navlinks');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});}})();
+</script>
+</body>
+</html>
