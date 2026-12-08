@@ -157,6 +157,46 @@ Accounts Team`;
       message.setAttribute('role', 'status');
       panel.appendChild(message);
 
+      const copyButton = make('button', '', 'Copy Reminder');
+      copyButton.type = 'button';
+      copyButton.style.cssText = 'margin-top:10px;margin-right:8px;padding:10px 14px;';
+      panel.appendChild(copyButton);
+
+      copyButton.addEventListener('click', async () => {
+        if (!draft.value.trim()) {
+          message.className = 'notice error';
+          message.textContent = 'Generate a reminder first.';
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(draft.value);
+          message.className = 'notice success';
+          message.textContent = 'Reminder copied successfully.';
+        } catch (err) {
+          message.className = 'notice error';
+          message.textContent = 'Copy unavailable. Please select and copy the message manually.';
+        }
+      });
+
+      const whatsappButton = make('button', '', 'Share on WhatsApp');
+      whatsappButton.type = 'button';
+      whatsappButton.style.cssText = 'margin-top:10px;padding:10px 14px;background:#16834a;color:white;';
+      panel.appendChild(whatsappButton);
+
+      whatsappButton.addEventListener('click', () => {
+        if (!draft.value.trim()) {
+          message.className = 'notice error';
+          message.textContent = 'Generate a reminder first.';
+          return;
+        }
+
+        const whatsappUrl =
+          'https://wa.me/?text=' + encodeURIComponent(draft.value);
+
+        window.open(whatsappUrl, '_blank');
+      });
+      
       generate.addEventListener('click', () => {
         draft.value = makeReminder(record, tone.value);
         message.className = 'notice success';
