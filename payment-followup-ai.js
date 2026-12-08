@@ -1,3 +1,4 @@
+
 /*
   MYDIGI Payment Follow-up - Free Reminder add-on
   No paid AI API required.
@@ -47,9 +48,7 @@
       'due_date', 'payment_due_date'
     ]);
 
-    const caseNumber = getValue(record, [
-      'case_number'
-    ]);
+    const caseNumber = getValue(record, ['case_number']);
 
     const details = [
       invoice ? 'Invoice: ' + invoice : '',
@@ -90,6 +89,7 @@ Accounts Team`;
   async function attachReminderPanels() {
     const companyId = $('company').value;
     const host = $('customerCases');
+
     if (!companyId || !host) return;
 
     const { data: rows, error } = await db
@@ -107,6 +107,7 @@ Accounts Team`;
 
     (rows || []).slice(0, cards.length).forEach((record, index) => {
       const card = cards[index];
+
       if (!card || card.querySelector('.mydigi-ai-reminder')) return;
 
       const panel = make('section', 'mydigi-ai-reminder');
@@ -114,7 +115,8 @@ Accounts Team`;
         'margin-top:16px;padding:13px;border:1px solid #dbe4f0;border-radius:10px;background:#f8faff;';
 
       const heading = make('h4', '', 'Payment Reminder');
-      heading.style.cssText = 'margin:0 0 5px;font-size:15px;color:#142b49;';
+      heading.style.cssText =
+        'margin:0 0 5px;font-size:15px;color:#142b49;';
       panel.appendChild(heading);
 
       const help = make('p', 'muted',
@@ -157,9 +159,11 @@ Accounts Team`;
       message.setAttribute('role', 'status');
       panel.appendChild(message);
 
+      // Copy Reminder button
       const copyButton = make('button', '', 'Copy Reminder');
       copyButton.type = 'button';
-      copyButton.style.cssText = 'margin-top:10px;margin-right:8px;padding:10px 14px;';
+      copyButton.style.cssText =
+        'margin-top:10px;margin-right:8px;padding:10px 14px;';
       panel.appendChild(copyButton);
 
       copyButton.addEventListener('click', async () => {
@@ -175,15 +179,37 @@ Accounts Team`;
           message.textContent = 'Reminder copied successfully.';
         } catch (err) {
           message.className = 'notice error';
-          message.textContent = 'Copy unavailable. Please select and copy the message manually.';
+          message.textContent =
+            'Copy unavailable. Please select and copy the message manually.';
         }
       });
 
+      // WhatsApp button
       const whatsappButton = make('button', '', 'Share on WhatsApp');
       whatsappButton.type = 'button';
-      whatsappButton.style.cssText = 'margin-top:10px;padding:10px 14px;background:#16834a;color:white;';
+      whatsappButton.style.cssText =
+        'margin-top:10px;margin-right:8px;padding:10px 14px;background:#16834a;color:white;';
       panel.appendChild(whatsappButton);
 
+      // SMS button
+      const smsButton = make('button', '', 'Send SMS');
+      smsButton.type = 'button';
+      smsButton.style.cssText =
+        'margin-top:10px;padding:10px 14px;background:#2463a5;color:white;';
+      panel.appendChild(smsButton);
+
+      // Read debtor's phone number from the case record
+      function getDebtorPhone() {
+        return getValue(record, [
+          'debtor_phone',
+          'contact_phone',
+          'phone',
+          'mobile',
+          'mobile_number'
+        ]).replace(/\D/g, '');
+      }
+
+      // WhatsApp sharing
       whatsappButton.addEventListener('click', () => {
         if (!draft.value.trim()) {
           message.className = 'notice error';
@@ -191,12 +217,53 @@ Accounts Team`;
           return;
         }
 
-        const whatsappUrl =
-          'https://wa.me/?text=' + encodeURIComponent(draft.value);
+        const phone = getDebtorPhone();
 
-        window.open(whatsappUrl, '_blank');
+        if (!phone) {
+          message.className = 'notice error';
+          message.textContent = 'No debtor mobile number found.';
+          return;
+        }
+
+        const number =
+          phone.length === 10 ? '91' + phone :
+          phone.length === 11 && phone.startsWith('0')
+            ? '91' + phone.slice(1)
+            : phone;
+
+        const url = 'https://wa.me/' + number +
+          '?text=' + encodeURIComponent(draft.value);
+
+        window.open(url, '_blank');
       });
-      
+
+      // SMS sharing
+      smsButton.addEventListener('click', () => {
+        if (!draft.value.trim()) {
+          message.className = 'notice error';
+          message.textContent = 'Generate a reminder first.';
+          return;
+        }
+
+        const phone = getDebtorPhone();
+
+        if (!phone) {
+          message.className = 'notice error';
+          message.textContent = 'No debtor mobile number found.';
+          return;
+        }
+
+        const number =
+          phone.length === 10 ? '+91' + phone :
+          phone.length === 11 && phone.startsWith('0')
+            ? '+91' + phone.slice(1)
+            : '+' + phone;
+
+        window.location.href =
+          'sms:' + number + '?body=' + encodeURIComponent(draft.value);
+      });
+
+      // Generate reminder
       generate.addEventListener('click', () => {
         draft.value = makeReminder(record, tone.value);
         message.className = 'notice success';
@@ -208,8 +275,10 @@ Accounts Team`;
     });
   }
 
+  // Connect reminder panels with the existing customer case loader
   loadCustomerCases = async function () {
     await originalLoadCustomerCases();
     await attachReminderPanels();
   };
 })();
+
