@@ -12,7 +12,6 @@
 </main><div class="footer">MYDIGI TEAM · Secure customer workspace</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./lead-generation-workspace.js?v=6752f46109410a5fd4fa92b38c86e36e6d6404ce"></script>
- <script src="./lead-discovery-addon.js?v=1"></script>
 <script>
 'use strict';
 const SUPABASE_URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
@@ -67,4 +66,6 @@ $('logout').addEventListener('click',async()=>{await db.auth.signOut();});$('com
 $('recordForm').addEventListener('submit',async e=>{e.preventDefault();if(!activeService)return;const fn=$('recordFunction').value;if(!canWrite(functionLevel(activeService.key,fn))){note('recordFormMsg','Your current permission does not allow this action.','error');return}const b=$('saveRecord');b.disabled=true;try{const urls=$('recordLinks').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);for(const u of urls){const parsed=new URL(u);if(parsed.protocol!=='https:')throw new Error('Attachment links must use HTTPS.')}const payload={company_id:activeCompany,service_key:activeService.key,function_key:fn,title:$('recordTitle').value.trim(),record_date:$('recordDate').value||null,status:$('recordStatus').value,data:{details:$('recordDetails').value.trim()},attachment_links:urls,created_by:session.user.id,updated_by:session.user.id};const {error}=await db.from('service_records').insert(payload);if(error)throw error;note('recordFormMsg','Record saved to the company workspace.','success');$('recordForm').reset();$('recordDate').value=new Date().toISOString().slice(0,10);await loadRecords();}catch(e){note('recordFormMsg','Could not save record: '+(e.message||String(e)),'error');}finally{b.disabled=false;}});
 db.auth.getSession().then(({data,error})=>{if(error)note('loginMsg','Session check failed: '+error.message,'error');else start(data.session);});db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;showLogin();}});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html>
+</script>
+<script src="./lead-discovery-addon.js?v=1"></script>
+</body></html>
