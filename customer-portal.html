@@ -20,9 +20,10 @@ const serviceDefs=[
  {key:'payment_follow_up',name:'Payment Follow-up',desc:'Payment cases, verification, contact history and collection progress.',functions:['case_view','case_create','case_update','contact_log','payment_verification'],route:'payment-followup.html'},
  {key:'task_follow_up',name:'Task Follow-up',desc:'Task creation, assignments, responsibilities and progress tracking.',functions:['task_view','task_create','task_update','task_assign']},
  {key:'one_to_one',name:'One to One',desc:'Individual sessions, bookings and support management.',functions:['session_view','session_booking','session_management']},
- {key:'learn',name:'Learn',desc:'Learning resources, course access and training management.',functions:['course_view','course_access','course_management']}
-];
 let session=null,companyMemberships=[],activeCompany='',activeService=null,servicePermissions=[],functionPermissions=[];
+ {key:'learn',name:'Learn',desc:'Learning resources, course access and training management.',functions:['course_view','course_access','course_management']},
+{key:'lead_generation',name:'Lead Generation',desc:'Find, follow up and convert prospects for four MYDIGI services.',functions:['lead_view','lead_create','lead_update','lead_delete','generate_lead_draft','lead_report','service_handover']}
+];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function note(id,msg,type=''){const e=$(id);e.textContent=msg;e.className='notice '+type;}
 function canWrite(level){return ['use','manage','admin'].includes(level||'');}
