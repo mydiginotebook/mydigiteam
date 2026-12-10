@@ -96,4 +96,6 @@ $('logout').addEventListener('click',async()=>{await db.auth.signOut();});$('ref
 db.auth.getSession().then(({data,error})=>{if(error)note('loginMsg','Session check failed: '+error.message,'error');else checkAdmin(data.session);});
 db.auth.onAuthStateChange((_event,session)=>{checkAdmin(session);});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html>
+</script> 
+<script src="./admin-lead-reports.js?v=1"></script>
+</body></html>
