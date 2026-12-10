@@ -1,10 +1,9 @@
 /* MYDIGI Lead Generation workspace
-   Uses the authenticated Supabase client supplied by customer-portal.html.
-   No service-role key, automatic messaging, or payment-table changes.
+   Authenticated discovery via the lead-generation-agent Edge Function.
+   Uses OpenStreetMap public business listings. No phone scraping or auto-messaging.
 */
 (function () {
   "use strict";
-
   const SERVICE_LABELS = {
     payment_follow_up: "Payment Follow-up",
     angad_follow_up: "ANGAD Business Follow-up",
@@ -21,12 +20,13 @@
       if (root) root.innerHTML = '<div class="notice">Lead Generation could not start: required login or company details are missing.</div>';
       return;
     }
-
     let leads = [];
     let activeFilter = "all";
     let selectedId = null;
     let draftText = "";
     let busy = false;
+    let discoveryResults = [];
+    let discoveryBusy = false;
 
     const notice = (message) => {
       const el = root.querySelector("[data-notice]");
@@ -70,6 +70,17 @@
           <div class="panel"><div class="small">Confirmed message touches</div><h2>${touches}</h2></div>
         </div>
         <div class="panel">
+          <h3>Discover prospects</h3>
+          <p class="small">Search public OpenStreetMap business listings by service and city. These are potential prospects, not confirmed buyers.</p>
+          <div class="grid2">
+            <label>Service to find<select data-discover-service>${Object.entries(SERVICE_LABELS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
+            <label>City / location<input data-discover-location maxlength="100" placeholder="e.g. Bhubaneswar" /></label>
+          </div>
+          <div class="actions"><button type="button" data-discover-run>Search public listings</button></div>
+          <div data-discovery-results></div>
+          <div class="small">Source: © OpenStreetMap contributors. No phone numbers are collected.</div>
+        </div>
+        <div class="panel">
           <h3>Add a new lead</h3>
           <form data-add>
             <div class="grid2">
@@ -97,7 +108,9 @@
       root.querySelector("[data-back]")?.addEventListener("click", () => back && back());
       root.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { activeFilter=b.dataset.filter; render(); }));
       root.querySelector("[data-add]")?.addEventListener("submit", addLead);
+      root.querySelector("[data-discover-run]")?.addEventListener("click", runDiscovery);
       root.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => { selectedId=b.dataset.open; renderDetail(); }));
+      renderDiscoveryResults();
       if (selectedId) renderDetail();
     };
     const card = (x) => `<div class="record">
@@ -105,6 +118,74 @@
       <div class="meta">${esc(SERVICE_LABELS[x.service_interest] || x.service_interest)} · ${esc(x.lead_temperature || "warm")} · Follow-up: ${dateLabel(x.next_follow_up)}</div>
       <div class="actions"><button type="button" data-open="${esc(x.id)}">Open lead</button></div>
     </div>`;
+    async function runDiscovery() {
+      const location = root.querySelector("[data-discover-location]")?.value.trim();
+      const service = root.querySelector("[data-discover-service]")?.value;
+      const button = root.querySelector("[data-discover-run]");
+      if (!location) { notice("Enter a city or location first."); return; }
+      if (discoveryBusy) return;
+      discoveryBusy = true;
+      if (button) { button.disabled = true; button.textContent = "Searching…"; }
+      notice("Searching public business listings. This may take a few seconds…");
+      try {
+        const {data,error} = await db.functions.invoke("lead-generation-agent", {
+          body:{action:"discover",company_id:companyId,service_interest:service,location}
+        });
+        if (error) throw error;
+        if (!data?.success) throw new Error(data?.error || "Search could not be completed.");
+        discoveryResults = (data.results || []).map(x=>({...x,saved:false}));
+        renderDiscoveryResults(data);
+        notice(data.note || (discoveryResults.length+" prospects found."));
+      } catch (e) {
+        notice("Search failed: "+(e.message || String(e)));
+      } finally {
+        discoveryBusy = false;
+        const b = root.querySelector("[data-discover-run]");
+        if (b) { b.disabled = false; b.textContent = "Search public listings"; }
+      }
+    }
+    function renderDiscoveryResults(meta) {
+      const box = root.querySelector("[data-discovery-results]");
+      if (!box) return;
+      if (!discoveryResults.length) {
+        box.innerHTML = meta ? '<p class="small">No matching public listings found for this search. Try another nearby city or service.</p>' : "";
+        return;
+      }
+      box.innerHTML = `<p class="small">${discoveryResults.length} public listings found in ${esc(meta?.location || "your selected area")}.</p>`+
+        discoveryResults.map((x,i)=>`<div class="record">
+          <strong>${esc(x.name)}</strong>
+          <div class="meta">${esc(x.category)} · ${esc(x.city || "")}</div>
+          ${x.address ? `<div class="meta">${esc(x.address)}</div>` : ""}
+          ${x.website ? `<div><a href="${esc(x.website)}" target="_blank" rel="noopener noreferrer">Business website</a></div>` : ""}
+          <div><a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">Open source listing</a></div>
+          <div class="actions"><button type="button" data-save-prospect="${i}" ${x.saved?"disabled":""}>${x.saved?"Saved to CRM":"Save to CRM"}</button></div>
+        </div>`).join("");
+      box.querySelectorAll("[data-save-prospect]").forEach(b=>b.addEventListener("click",()=>saveDiscoveredLead(Number(b.dataset.saveProspect))));
+    }
+    async function saveDiscoveredLead(index) {
+      const item = discoveryResults[index];
+      if (!item || item.saved) return;
+      const service = root.querySelector("[data-discover-service]")?.value || "payment_follow_up";
+      const duplicate = leads.some(x=>x.extra_data?.osm_id === item.osm_id);
+      if (duplicate) { item.saved=true; renderDiscoveryResults(); notice("This OpenStreetMap listing is already in your CRM."); return; }
+      const row = {
+        company_id:companyId, created_by:user.id, assigned_to:user.id,
+        full_name:item.name, business_name:item.name, city:item.city || null,
+        phone:null, need_summary:null, source:"openstreetmap",
+        service_interest:service, lead_temperature:"cold", stage:"new",
+        permission_status:"unknown", message_touches:0, next_follow_up:null,
+        notes:"Discovered from a public business listing. Verify relevance and obtain permission before outreach.",
+        extra_data:{source_provider:"OpenStreetMap",osm_id:item.osm_id,source_url:item.source_url,category:item.category,website:item.website || null,address:item.address || null}
+      };
+      const {data,error}=await db.from("lead_generation_leads").insert(row).select().single();
+      if (error) { notice("Could not save prospect: "+error.message); return; }
+      item.saved=true;
+      await eventLog(data.id,"lead_created","Public prospect saved from OpenStreetMap",{source_url:item.source_url,osm_id:item.osm_id});
+      selectedId=data.id;
+      await load();
+      renderDiscoveryResults();
+      notice("Prospect saved to your MYDIGI CRM. Confirm relevance and permission before contacting.");
+    }
     async function addLead(ev) {
       ev.preventDefault();
       const f = new FormData(ev.currentTarget);
@@ -192,6 +273,5 @@
     });
     load();
   }
-
   window.MYDIGILeadGeneration = { init };
 })();
