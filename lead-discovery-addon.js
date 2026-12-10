@@ -1,157 +1,178 @@
-/* MYDIGI Lead Discovery add-on
- * Loads after lead-generation-workspace.js and preserves the existing enquiry pipeline.
- * Searches public, indexed pages for expressed requests; never treats directories as leads.
+/* MYDIGI Lead Discovery — Customer Level 1
+ * Replaces the old expanded customer-facing candidate/CRM display with a compact
+ * discovery-first view. Existing saved lead records and the original workspace
+ * source file are preserved; this file does not delete or migrate customer data.
  */
 (function () {
   'use strict';
-  if (!window.MYDIGILeadGeneration || window.MYDIGILeadGeneration.__discoveryWrapped) return;
-  const originalInit = window.MYDIGILeadGeneration.init;
+  if (!window.MYDIGILeadGeneration) return;
+
   const SERVICES = {
     payment_follow_up: 'Payment Follow-up',
     angad_follow_up: 'ANGAD Business Follow-up',
     mydigi_site: 'MYDIGI SITE',
     home_maintenance: 'Home Maintenance Management (3-week pilot)'
   };
-  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const cleanPhone = v => String(v || '').replace(/[^0-9+]/g, '').slice(0, 24);
+  const ADMIN_WHATSAPP = '917894531187'; // Existing MYDIGI public WhatsApp contact.
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function mount(ctx) {
+  function init(ctx) {
     const root = ctx.root;
-    if (!root || root.querySelector('[data-mydigi-discovery]')) return;
-    const existingForm = root.querySelector('form[data-add]');
-    const host = document.createElement('section');
-    host.className = 'panel';
-    host.setAttribute('data-mydigi-discovery', '1');
-    host.innerHTML = `
-      <div class="eyebrow">AI-ASSISTED PUBLIC ENQUIRY SEARCH</div>
-      <h3>Discover Leads</h3>
-      <p class="small">Choose a MYDIGI service. Search public pages for people or businesses who have openly expressed a relevant need. Review the source before saving anyone.</p>
-      <form data-discover-form>
-        <div class="grid2">
-          <label>MYDIGI service<select name="service">${Object.entries(SERVICES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-          <label>City / target location<input name="location" maxlength="100" placeholder="e.g. Bhubaneswar"></label>
-        </div>
-        <label>Extra search focus (optional)<input name="focus" maxlength="160" placeholder="e.g. kitchen wardrobe, overdue invoices, site progress"></label>
-        <div class="actions"><button type="submit" data-search-button>Discover Leads</button></div>
-      </form>
-      <div class="notice" data-discovery-status role="status"></div>
-      <div data-discovery-results></div>
-      <p class="small">Important: these are public-page candidates, not verified customers. Google/other search engines cannot identify anonymous searchers. Save only a genuine enquiry after checking its source. Contact permission remains unconfirmed until you verify it.</p>`;
-    if (existingForm && existingForm.closest('.panel')) existingForm.closest('.panel').before(host);
-    else root.prepend(host);
+    if (!root || !ctx.db || !ctx.companyId || !ctx.user) return;
+    let lastRunId = '';
+    let lastCount = 0;
+    let searching = false;
+    let requesting = false;
 
-    const form = host.querySelector('[data-discover-form]');
-    const status = host.querySelector('[data-discovery-status]');
-    const resultsBox = host.querySelector('[data-discovery-results]');
-    form.addEventListener('submit', async ev => {
-      ev.preventDefault();
+    root.innerHTML = `
+      <section class="panel" data-discovery-level-one>
+        <div class="topline">
+          <div>
+            <div class="eyebrow">MYDIGI APP · LEAD DISCOVERY</div>
+            <h2>Discover Genuine Enquiries</h2>
+            <div class="small">${esc(ctx.companyName || 'Your company')}</div>
+          </div>
+          <button type="button" data-back>Back</button>
+        </div>
+        <p class="small">Choose a service and location. MYDIGI searches public sources for expressed customer requirements. Only the matching count is shown here; the detailed report remains with MYDIGI Admin.</p>
+        <form data-discover-form>
+          <div class="grid2">
+            <label>MYDIGI service
+              <select name="service_interest" required>
+                ${Object.entries(SERVICES).map(([k,v]) => `<option value="${k}">${esc(v)}</option>`).join('')}
+              </select>
+            </label>
+            <label>City / location
+              <input name="location" required maxlength="100" placeholder="e.g. Bhubaneswar">
+            </label>
+          </div>
+          <label>Specific requirement (optional)
+            <input name="focus" maxlength="160" placeholder="e.g. kitchen repair, overdue invoices">
+          </label>
+          <div class="actions"><button type="submit" data-discover-button>Discover Leads</button></div>
+        </form>
+        <div class="notice" data-discovery-status role="status">Select your service and location to begin discovery.</div>
+        <div data-discovery-result hidden>
+          <div class="panel" style="margin-top:14px;background:#f8fafc">
+            <div class="small">Potential enquiry matches</div>
+            <div style="font-size:42px;font-weight:850;line-height:1.15;color:#142b49" data-result-count>0</div>
+            <div class="small" data-result-label>Matching public enquiry candidates</div>
+          </div>
+          <p class="small">Customer view is limited to the count. MYDIGI Admin reviews the source details and prepares the full report. Search candidates are not confirmed customers until their original source is checked.</p>
+          <div class="actions">
+            <button type="button" data-request-button disabled>Request Details on WhatsApp</button>
+          </div>
+          <div class="small" data-request-status aria-live="polite"></div>
+        </div>
+        <div class="small" style="margin-top:14px">Privacy: anonymous searchers are not identified. Contact details are included in an Admin report only when publicly available and appropriate to share.</div>
+      </section>`;
+
+    root.querySelector('[data-back]')?.addEventListener('click', () => ctx.back && ctx.back());
+
+    const form = root.querySelector('[data-discover-form]');
+    const status = root.querySelector('[data-discovery-status]');
+    const resultPanel = root.querySelector('[data-discovery-result]');
+    const countNode = root.querySelector('[data-result-count]');
+    const resultLabel = root.querySelector('[data-result-label]');
+    const discoverButton = root.querySelector('[data-discover-button]');
+    const requestButton = root.querySelector('[data-request-button]');
+    const requestStatus = root.querySelector('[data-request-status]');
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (searching) return;
       const fd = new FormData(form);
-      const service = String(fd.get('service') || '');
+      const service = String(fd.get('service_interest') || '');
       const location = String(fd.get('location') || '').trim();
       const focus = String(fd.get('focus') || '').trim();
-      const button = host.querySelector('[data-search-button]');
-      button.disabled = true;
-      button.textContent = 'Searching public enquiries…';
-      status.textContent = 'Searching for publicly expressed customer needs. This may take a moment.';
-      resultsBox.innerHTML = '';
+      if (!location) { status.textContent = 'Please enter a city or location.'; return; }
+
+      searching = true;
+      lastRunId = '';
+      lastCount = 0;
+      resultPanel.hidden = true;
+      requestStatus.textContent = '';
+      discoverButton.disabled = true;
+      discoverButton.textContent = 'Searching…';
+      status.textContent = 'Searching public sources for expressed customer requirements.';
+
       try {
         const { data, error } = await ctx.db.functions.invoke('lead-generation-agent', {
-          body: { action: 'discover', company_id: ctx.companyId, service_interest: service, location, focus, limit: 12 }
+          body: {
+            action: 'discover',
+            company_id: ctx.companyId,
+            service_interest: service,
+            location,
+            focus,
+            limit: 15
+          }
         });
-        if (error) throw new Error(error.message || 'Search request failed');
-        if (!data || data.success !== true) throw new Error(data?.error || 'No search results returned');
-        const items = Array.isArray(data.results) ? data.results : [];
-        status.textContent = items.length ? `${items.length} public enquiry candidates found. Check each source before saving.` : 'No matching public enquiry posts were found. Try a nearby location or a different search focus.';
-        resultsBox.innerHTML = items.map((item, i) => `
-          <article class="record" data-candidate="${i}">
-            <div class="topline"><strong>${esc(item.title || 'Public enquiry post')}</strong><span class="pill">Unverified</span></div>
-            <p class="small">${esc(item.description || '')}</p>
-            <div class="meta">Source: ${esc(item.domain || 'Public webpage')} · Date: ${esc(item.date || 'Not shown')}${item.location ? ' · Location: '+esc(item.location) : ''}</div>
-            <p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open original source</a></p>
-            ${item.public_phone ? `<div class="small">Public number shown in search snippet: ${esc(item.public_phone)}</div>` : ''}
-            <label>Actual customer's name (verify from source) *<input data-customer-name maxlength="120" placeholder="Enter the person's/business contact name"></label>
-            <label>Phone (only if publicly provided and relevant)<input data-customer-phone maxlength="30" value="${esc(item.public_phone || '')}" inputmode="tel"></label>
-            <label><input type="checkbox" data-confirm-genuine> I checked the source: this is a genuine expressed enquiry, not a directory listing.</label>
-            <div class="actions"><button type="button" data-save-candidate="${i}" disabled>Save to my collection</button></div>
-            <div class="small" data-save-status></div>
-          </article>`).join('');
-        items.forEach((item, i) => {
-          const card = resultsBox.querySelector(`[data-candidate="${i}"]`);
-          const check = card.querySelector('[data-confirm-genuine]');
-          const name = card.querySelector('[data-customer-name]');
-          const save = card.querySelector('[data-save-candidate]');
-          const sync = () => { save.disabled = !(check.checked && name.value.trim()); };
-          check.addEventListener('change', sync);
-          name.addEventListener('input', sync);
-          save.addEventListener('click', async () => {
-            save.disabled = true;
-            save.textContent = 'Saving…';
-            const customerName = name.value.trim();
-            const phone = cleanPhone(card.querySelector('[data-customer-phone]').value);
-            const need = `${item.title || ''}. ${item.description || ''}`.trim().slice(0, 1200);
-            const row = {
-              company_id: ctx.companyId,
-              created_by: ctx.user.id,
-              assigned_to: ctx.user.id,
-              full_name: customerName,
-              business_name: null,
-              city: location || null,
-              phone: phone || null,
-              need_summary: need || 'See original public enquiry source',
-              source: 'manual',
-              service_interest: service,
-              lead_temperature: 'warm',
-              stage: 'new',
-              permission_status: 'unknown',
-              message_touches: 0,
-              next_follow_up: null,
-              notes: 'Public source candidate. Verify enquiry and contact permission before outreach. Original source: ' + item.url,
-              extra_data: {
-                record_type: 'public_enquiry_candidate',
-                discovery_source: 'public_web_search',
-                source_url: item.url,
-                source_title: item.title || null,
-                source_domain: item.domain || null,
-                source_date: item.date || null,
-                source_snippet: item.description || null,
-                customer_permission_status: 'unknown',
-                captured_by_user_id: ctx.user.id,
-                source_verified_by_user: true
-              }
-            };
-            const { data: saved, error: saveError } = await ctx.db.from('lead_generation_leads').insert(row).select().single();
-            const label = card.querySelector('[data-save-status]');
-            if (saveError) {
-              label.textContent = 'Could not save: ' + saveError.message;
-              save.disabled = false;
-              save.textContent = 'Try saving again';
-              return;
-            }
-            await ctx.db.from('lead_generation_events').insert({
-              company_id: ctx.companyId, lead_id: saved.id, created_by: ctx.user.id,
-              event_type: 'lead_discovered', summary: 'Public enquiry candidate saved after source review',
-              payload: { source_url: item.url, service_interest: service, permission_status: 'unknown' }
-            });
-            label.textContent = 'Saved to your MYDIGI collection. Contact permission is still unconfirmed.';
-            save.textContent = 'Saved';
-          });
-        });
+        if (error) throw new Error(error.message || 'Discovery request failed.');
+        if (!data || data.success !== true) throw new Error(data?.error || 'No discovery response received.');
+
+        lastRunId = data.discovery_run_id || '';
+        lastCount = Number(data.count) || 0;
+        countNode.textContent = String(lastCount);
+        resultLabel.textContent = lastCount === 1 ? 'Potential enquiry match' : 'Potential enquiry matches';
+        resultPanel.hidden = false;
+        requestButton.disabled = !lastRunId || lastCount < 1;
+        status.textContent = lastCount
+          ? 'Discovery completed. The full source-linked results are securely held for Admin review.'
+          : 'Discovery completed. No qualifying public enquiry matches were found for this search. Try another location or requirement.';
       } catch (err) {
-        status.textContent = 'Discovery could not run: ' + (err?.message || String(err));
+        status.textContent = 'Discovery could not be completed: ' + (err?.message || String(err));
       } finally {
-        button.disabled = false;
-        button.textContent = 'Discover Leads';
+        searching = false;
+        discoverButton.disabled = false;
+        discoverButton.textContent = 'Discover Leads';
+      }
+    });
+
+    requestButton.addEventListener('click', async () => {
+      if (requesting || !lastRunId || lastCount < 1) return;
+      requesting = true;
+      requestButton.disabled = true;
+      requestButton.textContent = 'Submitting request…';
+      requestStatus.textContent = 'Sending your report request to MYDIGI Admin…';
+      const waTab = window.open('about:blank', '_blank');
+      try {
+        const { data, error } = await ctx.db.functions.invoke('lead-generation-agent', {
+          body: { action: 'request_report', discovery_run_id: lastRunId }
+        });
+        if (error) throw new Error(error.message || 'Request could not be submitted.');
+        if (!data || data.success !== true) throw new Error(data?.error || 'Request could not be submitted.');
+
+        const service = form.elements.service_interest.value;
+        const location = form.elements.location.value.trim();
+        const message = [
+          'MYDIGI Lead Discovery Report Request',
+          'Request ID: ' + (data.request_id || 'submitted'),
+          'Company: ' + (ctx.companyName || 'MYDIGI customer'),
+          'Service: ' + (SERVICES[service] || service),
+          'Location: ' + location,
+          'Matching enquiry count: ' + lastCount,
+          'Please review and share the detailed report.'
+        ].join('\n');
+        requestStatus.textContent = 'Request recorded in the Admin Panel. Opening WhatsApp to notify MYDIGI Admin…';
+        const waUrl = 'https://wa.me/' + ADMIN_WHATSAPP + '?text=' + encodeURIComponent(message);
+        if (waTab) {
+          waTab.location.href = waUrl;
+        } else {
+          requestStatus.textContent = 'Request recorded in the Admin Panel. Please allow pop-ups to open WhatsApp and send the notification.';
+        }
+        requestButton.textContent = 'Request Submitted';
+      } catch (err) {
+        if (waTab) waTab.close();
+        requestStatus.textContent = 'Request failed: ' + (err?.message || String(err));
+        requestButton.disabled = false;
+        requestButton.textContent = 'Request Details on WhatsApp';
+      } finally {
+        requesting = false;
       }
     });
   }
 
-  window.MYDIGILeadGeneration.init = function (ctx) {
-    originalInit(ctx);
-    const observer = new MutationObserver(() => {
-      if (ctx.root && ctx.root.querySelector('form[data-add]') && !ctx.root.querySelector('[data-mydigi-discovery]')) mount(ctx);
-    });
-    observer.observe(ctx.root, { childList: true, subtree: true });
-    if (ctx.root.querySelector('form[data-add]')) mount(ctx);
-  };
+  window.MYDIGILeadGeneration.init = init;
   window.MYDIGILeadGeneration.__discoveryWrapped = true;
 })();
