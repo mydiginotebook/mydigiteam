@@ -1,0 +1,166 @@
+MYDIGI UNIVERSAL SEARCH v14 — BACKEND ACCURACY / CONSISTENCY PATCH
+Target: Supabase Edge Function `lead-generation-agent`, currently deployed v12.
+This is a MERGE PATCH, NOT a complete replacement `index.ts`.
+Do not deploy this text file as index.ts.
+
+IMPORTANT
+- Keep v13 category-search dictionary and category-specific query construction already prepared.
+- Apply the v13 category map first. The current live v12 source still validates only the original four service IDs.
+- This v14 patch adds transparent provider diagnostics and accurate status semantics.
+- It does not implement true PIN polygon/10 km geospatial validation. A city/PIN string in a web query is not proof of geographic coverage.
+
+1) Replace runFirecrawlSearch with a diagnostic version
+
+async function runFirecrawlSearch(query: string, limit: number, freshness: "qdr:y" | "qdr:w") {
+  const started = Date.now();
+  const response = await fetch("https://api.firecrawl.dev/v2/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, limit, tbs: freshness }),
+  });
+  const payload = await response.json().catch(() => ({}));
+  const rows = getRawResults(payload);
+  const diagnostic = {
+    query,
+    http_status: response.status,
+    provider_success: response.ok,
+    raw_result_count: rows.length,
+    elapsed_ms: Date.now() - started,
+    error: response.ok ? null : String(payload?.error || payload?.message || `HTTP ${response.status}`).slice(0, 300),
+  };
+  if (!response.ok) {
+    const error = new Error(`Firecrawl search failed (${response.status})`);
+    (error as any).status = response.status;
+    (error as any).diagnostic = diagnostic;
+    throw error;
+  }
+  return { rows, diagnostic };
+}
+
+NOTE: Preserve the exact working Firecrawl authentication/header arrangement from the deployed function. The v12 source retrieved for this patch used only the Content-Type header, so this patch does not add or change credentials. Never log API keys or authorization headers.
+
+2) Replace the current batch collection block inside action === "discover"
+
+const collected: { demand: SearchResult[]; business: SearchResult[] } = { demand: [], business: [] };
+const queryDiagnostics: any[] = [];
+const queryErrors: any[] = [];
+
+const searchTasks = [
+  ...demandQueries.map(query => ({ stage: "demand" as const, query, freshness: "qdr:y" as const })),
+  ...businessQueries.map(query => ({ stage: "business" as const, query, freshness: "qdr:w" as const })),
+];
+
+for (let i = 0; i < searchTasks.length; i += 2) {
+  const batch = searchTasks.slice(i, i + 2);
+  const settled = await Promise.allSettled(
+    batch.map(task => runFirecrawlSearch(task.query, limit, task.freshness))
+  );
+  settled.forEach((outcome, index) => {
+    const task = batch[index];
+    if (outcome.status === "fulfilled") {
+      collected[task.stage].push(...outcome.value.rows);
+      queryDiagnostics.push({ stage: task.stage, ...outcome.value.diagnostic });
+    } else {
+      const err: any = outcome.reason;
+      queryErrors.push({
+        stage: task.stage,
+        query: task.query,
+        http_status: Number(err?.status || err?.diagnostic?.http_status || 0) || null,
+        error: String(err?.message || "Provider request failed").slice(0, 300),
+      });
+      if (err?.diagnostic) queryDiagnostics.push({ stage: task.stage, ...err.diagnostic });
+    }
+  });
+}
+
+if (queryDiagnostics.length === 0 || queryDiagnostics.every(x => x.provider_success !== true)) {
+  return reply({
+    error: "All live search provider queries failed. This is a provider failure, not a genuine zero-result search.",
+    search_quality: "failed",
+    provider_errors: queryErrors,
+  }, 502);
+}
+
+3) Track filter counts. Immediately before filtering:
+const rawDemandCount = collected.demand.length;
+const rawBusinessCount = collected.business.length;
+let demandInvalidUrl = 0, demandBlockedOrExcluded = 0, demandIntentRejected = 0;
+let businessInvalidUrl = 0, businessBlockedOrExcluded = 0, businessActivityRejected = 0;
+let businessDateRejected = 0;
+
+In the demand loop, increment:
+- demandInvalidUrl when URL missing/invalid
+- demandBlockedOrExcluded when blockedDomain or excludedText matches
+- demandIntentRejected when intentText or category intent fails
+
+In the business loop, increment:
+- businessInvalidUrl for missing/invalid URL
+- businessBlockedOrExcluded for blockedDomain or excludedText
+- businessActivityRejected when activityText/businessTypeText fails
+- businessDateRejected when date missing, stale or future
+
+Retain existing duplicate removal. After loops, calculate:
+const searchQuality = queryErrors.length ? "partial" : "complete";
+
+Sort candidate arrays deterministically before slicing:
+demandCandidates.sort((a,b) => canonicalUrl(String(a.url || "")).localeCompare(canonicalUrl(String(b.url || ""))));
+businessCandidates.sort((a,b) => canonicalUrl(String(a.url || "")).localeCompare(canonicalUrl(String(b.url || ""))));
+
+This stabilizes ordering for the same provider response. It does NOT make the external search index itself immutable.
+
+4) Save diagnostics with the existing search_query JSON
+
+Replace searchQueryLog with:
+const searchQueryLog = JSON.stringify({
+  city: location,
+  pin_code: pinCode || null,
+  discovery_type: discoveryType,
+  stage_counts: stageCounts,
+  stage_1_genuine_demand: demandQueries,
+  stage_2_overall_project_opportunities: businessQueries,
+  diagnostics: {
+    search_quality: searchQuality,
+    provider_queries_planned: searchTasks.length,
+    provider_queries_succeeded: queryDiagnostics.filter(x => x.provider_success).length,
+    provider_queries_failed: queryErrors.length,
+    raw_demand_results: rawDemandCount,
+    raw_business_results: rawBusinessCount,
+    demand_invalid_url: demandInvalidUrl,
+    demand_blocked_or_excluded: demandBlockedOrExcluded,
+    demand_intent_rejected: demandIntentRejected,
+    business_invalid_url: businessInvalidUrl,
+    business_blocked_or_excluded: businessBlockedOrExcluded,
+    business_activity_rejected: businessActivityRejected,
+    business_date_rejected: businessDateRejected,
+    final_unique_demand: demandCandidates.length,
+    final_unique_business: businessCandidates.length,
+    query_details: queryDiagnostics,
+    errors: queryErrors
+  }
+});
+
+5) Save honest run status
+When inserting `lead_discovery_runs`, use:
+status: searchQuality === "partial" ? "partial" : (results.length ? "completed" : "no_results")
+
+Return these additional fields:
+search_quality: searchQuality,
+provider_queries_planned: searchTasks.length,
+provider_queries_succeeded: queryDiagnostics.filter(x => x.provider_success).length,
+provider_queries_failed: queryErrors.length,
+
+Do not change `count`: it must equal the number of unique candidates actually saved in `results`.
+Do not fabricate phone numbers, contacts, source dates, or candidate records.
+A provider failure must never be returned as `count: 0, status: no_matches`.
+
+6) Accuracy rules to retain / enforce
+- Keep the current blocked-domain and excluded-text safeguards, but review false positives category by category.
+- Keep source URL validation and canonical URL deduplication.
+- Keep stage 2's date rule only if the user-facing wording says “recent public activity”; do not imply all project opportunities are covered by a 7-day-only search.
+- Do not label a public post as a verified customer enquiry.
+- Do not infer a PIN or locality match from the search query text. Until polygon/geocoding validation exists, label location as search-term match / location unverified.
+- Do not silently expand beyond the selected city/place/village boundary and agreed 10 km buffer.
+- Add automated tests for identical query replay, partial provider failure, all-provider failure, duplicate URLs, missing dates, stale dates, future dates, blocked directories and location mismatch before calling the search campaign-ready.
+
+7) Deployment gate
+This patch has NOT been merged, compiled, deployed or live-tested. First merge into the exact v12 source, run TypeScript checks, inspect the resulting function diff, test repeatability and partial-failure scenarios, then request explicit deployment approval.
