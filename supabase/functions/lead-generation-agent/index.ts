@@ -56,7 +56,7 @@ function queries(stage:"demand"|"business",service:string,loc:string,pin:string,
     `${c.business} ${area} India ("recent project" OR renovation OR installation OR supply) after:7d -course -directory`
   ];
 }
-async function search(q:string,limit:number,freshness:"qdr:y"|"qdr:w"){
+MYDIGI_v15_Safe_Review_Patch.txt 
   const started=Date.now();
   const res=await fetch("https://api.firecrawl.dev/v2/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,limit,tbs:freshness})});
   const payload=await res.json().catch(()=>({}));
