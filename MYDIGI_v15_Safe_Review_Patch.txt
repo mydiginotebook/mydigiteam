@@ -1,0 +1,118 @@
+MYDIGI v15 — SAFE REVIEW PATCH
+================================
+
+Repository checked:
+mydiginotebook/mydigiteam
+Current function file:
+supabase/functions/lead-generation-agent/index.ts
+
+What was verified against the live Supabase v12 function and database schema
+----------------------------------------------------------------------------
+1. The new backend's referenced tables/columns exist:
+   - company_memberships(company_id, user_id, id)
+   - service_permissions(company_id, user_id, service_key, permission_level)
+   - function_permissions(company_id, user_id, service_key, function_key, permission_level)
+   - lead_discovery_runs, including search_focus and JSONB results
+   - lead_report_requests
+   - lead_generation_leads
+   - lead_generation_events
+   - ai_logs, including output as text
+
+2. The portal passes { db, root, companyId, companyName, user, back }.
+   The add-on expects ctx.db, ctx.root and ctx.companyId. These match.
+
+3. Script order is correct: lead-generation-workspace.js loads before
+   lead-discovery-addon.js.
+
+4. The current v15 backend contains history, discover,
+   update_candidate_status, request_report, and the existing draft-generation
+   fallback path. Do not remove that final draft path.
+
+Required small hardening change
+-------------------------------
+In index.ts, replace the current async function search(...) with this version.
+It distinguishes a real empty result array from malformed/error provider
+responses, so an HTTP 200 error payload cannot be recorded as a successful
+zero-result search.
+
+async function search(q:string,limit:number,freshness:"qdr:y"|"qdr:w"){
+  const started=Date.now();
+  const res=await fetch("https://api.firecrawl.dev/v2/search",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({query:q,limit,tbs:freshness})
+  });
+
+  let payload:any;
+  try {
+    payload=await res.json();
+  } catch {
+    const diag={
+      query:q,http_status:res.status,provider_success:false,
+      raw_result_count:0,elapsed_ms:Date.now()-started,
+      error:"Provider returned invalid JSON"
+    };
+    const e:any=new Error("Search provider returned invalid JSON");
+    e.status=res.status;
+    e.diag=diag;
+    throw e;
+  }
+
+  const hasExpectedShape=
+    Array.isArray(payload?.data?.web) ||
+    Array.isArray(payload?.data) ||
+    Array.isArray(payload?.web);
+  const rows=rawRows(payload);
+  const providerError=
+    payload?.success===false ||
+    payload?.error ||
+    payload?.status==="error";
+
+  const diag={
+    query:q,http_status:res.status,
+    provider_success:res.ok && hasExpectedShape && !providerError,
+    raw_result_count:rows.length,
+    elapsed_ms:Date.now()-started,
+    error:!res.ok
+      ? String(payload?.error||payload?.message||`HTTP ${res.status}`).slice(0,240)
+      : providerError
+        ? String(payload?.error||payload?.message||"Provider reported an error").slice(0,240)
+        : !hasExpectedShape
+          ? "Unexpected provider response shape"
+          : null
+  };
+
+  if(!diag.provider_success){
+    const e:any=new Error(diag.error||"Search provider failed");
+    e.status=res.status;
+    e.diag=diag;
+    throw e;
+  }
+  return {rows,diag};
+}
+
+Portal cache-buster
+-------------------
+After the final approved addon is uploaded, change this line in customer-portal.html:
+
+<script src="./lead-discovery-addon.js?v=2"></script>
+
+to a new version, for example:
+
+<script src="./lead-discovery-addon.js?v=15"></script>
+
+Do not change the lead-generation-workspace.js script or admin-lead-reports.js.
+
+Do NOT deploy yet
+-----------------
+This review confirms database object names and frontend context compatibility.
+It does not prove:
+- Firecrawl live provider reliability or repeatable result quality;
+- Deno compilation of the complete function;
+- live end-to-end customer/admin workflow;
+- PIN polygon boundary plus 10 km geographic validation;
+- semantic LLM classification.
+
+The current discovery logic remains query/keyword/regex based. It must not be
+described as a fully semantic AI agent or as geographically validated.
+No Supabase deployment, database mutation, or GitHub write was performed.
