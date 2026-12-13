@@ -116,6 +116,20 @@
   }
 
   window.MYDIGIUniversalSearch = { init: openSearch };
+    window.MYDIGIUniversalSearch = { init: openSearch };
+  window.MYDIGILeadGeneration.init = function (ctx) {
+    const result = original(ctx);
+    addEntryButton(ctx);
+    if (ctx.root && !ctx.root.dataset.mydigiWatch) {
+      ctx.root.dataset.mydigiWatch = "1";
+      new MutationObserver(function () {
+        if (!ctx.root.querySelector("[data-mydigi-universal-search]") &&
+            !ctx.root.querySelector("[data-search]")) addEntryButton(ctx);
+      }).observe(ctx.root, { childList: true, subtree: true });
+    }
+    return result;
+  };
+})();
   window.MYDIGILeadGeneration.init = function(ctx) {
     const result = original(ctx);
     addEntryButton(ctx);
