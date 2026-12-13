@@ -5,7 +5,141 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142b49">
 <meta name="description" content="MYDIGI brings business growth, lead generation, project management, payment follow-up, learning and more into one customer workspace.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mydiginotebook.github.io/mydigiteam/">
 <title>MYDIGI | Your Business Growth Workspace</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mydiginotebook.github.io/mydigiteam/#organization",
+      "name": "MYDIGI",
+      "url": "https://mydiginotebook.github.io/mydigiteam/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mydiginotebook.github.io/mydigiteam/#website",
+      "url": "https://mydiginotebook.github.io/mydigiteam/",
+      "name": "MYDIGI",
+      "publisher": {
+        "@id": "https://mydiginotebook.github.io/mydigiteam/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mydiginotebook.github.io/mydigiteam/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is MYDIGI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MYDIGI is a connected digital workspace that brings business growth services and practical tools for planning, managing work and following up with customers into one place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can use MYDIGI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Businesses, professionals and customers who have been given access to a MYDIGI workspace can use the services enabled for their account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MYDIGI an online business workspace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. MYDIGI provides online access to its customer workspace and the services enabled for each customer account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do customers access MYDIGI services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the MYDIGI Customer Login, sign in with your account and choose an enabled service from your customer workspace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Lead Generation service do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lead Generation helps users discover potential business opportunities, organise prospects and support a more consistent follow-up process. Information found from public sources should be checked before treating it as a confirmed enquiry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is MYD Chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MYD Chat is a business companion for questions, ideas, customer communication, pricing discussions and practical next steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Project Management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Project Management helps organise project activities, site updates, work progress and team coordination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Personal Management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Personal Management helps keep personal work, routines and important records organised in one place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Payment Follow-up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Payment Follow-up helps track payment cases, follow-ups, supporting evidence and collection progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Task Follow-up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Task Follow-up helps assign tasks, monitor progress and keep responsibilities visible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is One to One?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One to One provides access to focused guidance and individual support for your next steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Learn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Learn provides learning resources and professional training to help build practical skills."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can every customer use all MYDIGI services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Access depends on the services enabled and assigned to the customer's account. Contact your company administrator if a service is not visible."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --navy:#142b49;--navy2:#1d3c62;--blue:#2c63df;--amber:#f1b94f;
@@ -68,6 +202,16 @@ h2{color:var(--navy);font-size:clamp(26px,3.5vw,36px);letter-spacing:-.8px;margi
 .service-card h3{font-size:17px;color:var(--navy);margin:12px 0 7px}
 .service-card p{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 16px;flex:1}
 .service-open{font-size:11px;color:var(--blue);font-weight:850}
+
+.faq-section{padding-top:18px;padding-bottom:62px}
+.faq-list{max-width:880px;margin:0 auto;display:grid;gap:10px}
+.faq-list details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 18px;box-shadow:0 5px 18px rgba(20,43,73,.035)}
+.faq-list summary{cursor:pointer;list-style:none;padding:17px 28px 17px 0;color:var(--navy);font-size:14px;font-weight:800;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";position:absolute;right:0;top:12px;font-size:23px;color:#9a6b19;font-weight:500}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list details p{margin:0;padding:0 0 17px;color:var(--muted);font-size:13px;line-height:1.75}
+
 .login-band{max-width:1116px;margin:0 auto 62px;padding:0 22px}
 .login-panel{border-radius:20px;background:var(--navy);color:white;padding:31px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:var(--shadow)}
 .login-panel h2{color:white;font-size:25px;margin:0 0 7px}
@@ -97,6 +241,7 @@ footer{text-align:center;padding:25px 20px;color:#7c8798;font-size:11px;border-t
       <a href="#featured">Growth services</a>
       <a href="#services">All services</a>
       <a href="#login">How to start</a>
+
     </nav>
     <a class="login-btn" href="customer-portal.html">CUSTOMER LOGIN ↗</a>
   </div>
@@ -150,6 +295,29 @@ footer{text-align:center;padding:25px 20px;color:#7c8798;font-size:11px;border-t
       <a class="service-card" href="customer-portal.html"><span class="service-number">06 · SERVICE</span><h3>Task Follow-up</h3><p>Assign tasks, follow progress and keep responsibilities visible.</p><span class="service-open">Explore service →</span></a>
       <a class="service-card" href="customer-portal.html"><span class="service-number">07 · SERVICE</span><h3>One to One</h3><p>Access focused guidance and individual support for your next steps.</p><span class="service-open">Explore service →</span></a>
       <a class="service-card" href="customer-portal.html"><span class="service-number">08 · SERVICE</span><h3>Learn</h3><p>Build practical skills with learning resources and professional training.</p><span class="service-open">Explore service →</span></a>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="section-head">
+      <div class="kicker">Helpful information</div>
+      <h2>Frequently asked questions</h2>
+      <p>Quick answers about MYDIGI, its services and customer access.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>What is MYDIGI?</summary><p>MYDIGI is a connected digital workspace that brings business growth services and practical tools for planning, managing work and following up with customers into one place.</p></details>
+      <details><summary>Who can use MYDIGI?</summary><p>Businesses, professionals and customers who have been given access to a MYDIGI workspace can use the services enabled for their account.</p></details>
+      <details><summary>Is MYDIGI an online business workspace?</summary><p>Yes. MYDIGI provides online access to its customer workspace and the services enabled for each customer account.</p></details>
+      <details><summary>How do customers access MYDIGI services?</summary><p>Open the MYDIGI Customer Login, sign in with your account and choose an enabled service from your customer workspace.</p></details>
+      <details><summary>What does the Lead Generation service do?</summary><p>Lead Generation helps users discover potential business opportunities, organise prospects and support a more consistent follow-up process. Information found from public sources should be checked before treating it as a confirmed enquiry.</p></details>
+      <details><summary>What is MYD Chat?</summary><p>MYD Chat is a business companion for questions, ideas, customer communication, pricing discussions and practical next steps.</p></details>
+      <details><summary>What is Project Management?</summary><p>Project Management helps organise project activities, site updates, work progress and team coordination.</p></details>
+      <details><summary>What is Personal Management?</summary><p>Personal Management helps keep personal work, routines and important records organised in one place.</p></details>
+      <details><summary>What is Payment Follow-up?</summary><p>Payment Follow-up helps track payment cases, follow-ups, supporting evidence and collection progress.</p></details>
+      <details><summary>What is Task Follow-up?</summary><p>Task Follow-up helps assign tasks, monitor progress and keep responsibilities visible.</p></details>
+      <details><summary>What is One to One?</summary><p>One to One provides access to focused guidance and individual support for your next steps.</p></details>
+      <details><summary>What is Learn?</summary><p>Learn provides learning resources and professional training to help build practical skills.</p></details>
+      <details><summary>Can every customer use all MYDIGI services?</summary><p>Not necessarily. Access depends on the services enabled and assigned to the customer's account. Contact your company administrator if a service is not visible.</p></details>
     </div>
   </section>
 

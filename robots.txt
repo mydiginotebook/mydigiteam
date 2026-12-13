@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Keep account and administration pages out of search discovery.
+Disallow: /customer-portal.html
+Disallow: /admin.html
+
+Sitemap: https://mydiginotebook.github.io/mydigiteam/sitemap.xml
