@@ -65,13 +65,25 @@
       <section class="panel"><h3>Search History</h3><div data-history>Loading history…</div></section>`;
     root.querySelector("[data-back]").addEventListener("click", () => window.MYDIGILeadGeneration.init(ctx));
     const $ = (s) => root.querySelector(s);
+
+    // Shows the real server message instead of "Edge Function returned a non-2xx status code"
     const invoke = async (body) => {
       const { data, error } = await ctx.db.functions.invoke("lead-generation-agent", { body });
-      if (error) throw error;
+      if (error) {
+        let msg = error.message || "Request failed";
+        try {
+          if (error.context && typeof error.context.json === "function") {
+            const j = await error.context.json();
+            if (j && j.error) msg = j.error;
+          }
+        } catch (_) { /* keep generic message */ }
+        throw new Error(msg);
+      }
       if (!data) throw new Error("The search service returned no response.");
       if (data.error) throw new Error(data.error);
       return data;
     };
+
     async function history() {
       const el = $("[data-history]");
       try {
@@ -90,6 +102,7 @@
           `</ul></details>`).join("");
       } catch(e) { el.textContent = "History unavailable: " + (e.message || e); }
     }
+
     $("[data-search]").addEventListener("click", async () => {
       const btn = $("[data-search]"), status = $("[data-status]"), results = $("[data-results]");
       const location = $("[data-location]").value.trim();
@@ -101,24 +114,35 @@
           service_interest:$("[data-category]").value, location,
           focus:$("[data-focus]").value.trim(), discovery_type:$("[data-type]").value, limit:15
         });
-        const quality = data.search_quality === "partial" ? "Some providers failed; these are partial results." :
-          data.search_quality === "complete" ? "All requested provider searches completed." : "Provider status not supplied.";
+        const q = String(data.search_quality || "");
+        const quality = q === "complete" ? "All requested provider searches completed." :
+          q.indexOf("partial") === 0 ? "Some provider searches failed; these are partial results." :
+          "Provider status not supplied.";
         status.textContent = `${quality} ${data.notice || ""}`;
         results.innerHTML = `<p><strong>${Number(data.count)||0} qualifying public candidates found.</strong></p>
           <p class="small">Demand: ${Number(data.stage_counts?.genuine_demand)||0} · Recent activity: ${Number(data.stage_counts?.recent_business_activity)||0}</p>
           <p class="small">Location status: ${esc(data.location_validation || "Unverified — search terms are not geographic proof.")}</p>`;
         await history();
       } catch(e) {
-        status.textContent = "Search failed: " + (e.message || e) + " This is not a zero-result search.";
+        status.textContent = "Search failed: " + (e.message || e);
       } finally { btn.disabled = false; btn.textContent = "Search public opportunities"; }
     });
     await history();
   }
 
   window.MYDIGIUniversalSearch = { init: openSearch };
-  window.MYDIGILeadGeneration.init = function(ctx) {
+
+  // Keeps the Discover button on the page even if the CRM redraws its content
+  window.MYDIGILeadGeneration.init = function (ctx) {
     const result = original(ctx);
     addEntryButton(ctx);
+    if (ctx.root && !ctx.root.dataset.mydigiWatch) {
+      ctx.root.dataset.mydigiWatch = "1";
+      new MutationObserver(function () {
+        if (!ctx.root.querySelector("[data-mydigi-universal-search]") &&
+            !ctx.root.querySelector("[data-search]")) addEntryButton(ctx);
+      }).observe(ctx.root, { childList: true });
+    }
     return result;
   };
 })();
