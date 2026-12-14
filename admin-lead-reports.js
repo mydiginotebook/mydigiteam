@@ -1,12 +1,22 @@
 /* MYDIGI Admin Lead Reports — stage-separated candidate review and CSV export */
 (function () {
   'use strict';
-  const URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
-  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzgwODAsImV4cCI6MjExMTg1NDA4MH0._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
-  const db=window.supabase.createClient(URL,KEY);
+  const SUPA_URL='https://nqkfvzcbooxqmelbktbg.supabase.co';
+  const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xa2Z2emNib294cW1lbGJrdGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzgwODAsImV4cCI6MjExMTg1NDA4MH0._BLderMOaeSnX43-nozTo9tNGrP4tot2gRpP7hBzLUM';
+  const db=window.supabase.createClient(SUPA_URL,SUPA_KEY);
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const csv=v=>'"'+String(v==null?'':v).replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';
-  const service={payment_follow_up:'Payment Follow-up',angad_follow_up:'ANGAD Business Follow-up',mydigi_site:'MYDIGI SITE',home_maintenance:'Home Maintenance Management'};
+  const service={
+    plywood_boards:'Plywood & Boards',doors:'Doors',hardware:'Furniture & Building Hardware',
+    interior_design:'Interior Design & Renovation',modular_kitchen:'Modular Kitchen',
+    construction:'Construction & Projects',carpentry:'Carpentry & Woodwork',electrical:'Electrical',
+    plumbing:'Plumbing & Sanitary',tiles:'Tiles & Flooring',finance:'Finance Requirements',
+    business_collaboration:'Business Collaboration / Partner Search',any_business:'Any Business Category',
+    payment_follow_up:'Payment Follow-up',angad_follow_up:'ANGAD Business Follow-up',
+    mydigi_site:'MYDIGI SITE',home_maintenance:'Home Maintenance Management'
+  };
+  const isStage1=x=>x.discovery_stage==='stage_1_genuine_demand';
+  const isStage2=x=>x.discovery_stage==='stage_2_recent_business_activity'||x.discovery_stage==='stage_2_business_activity';
   let runs=[],requests=[],active=null;
 
   function mount(){
@@ -42,19 +52,38 @@
       <td>${Number(run.result_count)||0}</td><td>${esc(q.status||'pending')}</td><td><button type="button" data-open="${esc(q.id)}">Open</button></td></tr>`;
     }).join('')||'<tr><td colspan="6">No report requests.</td></tr>';
     body.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
-    status('Loaded '+requests.length+' report request(s).');
+    const pending=requests.filter(q=>(q.status||'pending')==='pending').length;
+    status('Loaded '+requests.length+' report request(s). Pending: '+pending+'.');
   }
   function parseMeta(run){try{return typeof run.search_query==='string'?JSON.parse(run.search_query):(run.search_query||{});}catch(_){return{};}}
   function renderStage(items,target){
-    target.innerHTML=items.length?items.map((x,i)=>`<tr><td><strong>${esc(x.title||'Candidate')}</strong><div class="small">${esc(x.candidate_type||'')}</div></td>
+    target.innerHTML=items.length?items.map((x,i)=>{
+      const st=String(x.status||'unverified').toLowerCase();
+      return `<tr><td><strong>${esc(x.title||'Candidate')}</strong><div class="small">${esc(x.candidate_type||'')}</div></td>
       <td>${esc(x.description||'')}</td><td>${x.source_url?`<a href="${esc(x.source_url)}" target="_blank" rel="noopener noreferrer">Open original source</a>`:'No source URL'}</td>
-      <td>${esc(x.published_date||'Not supplied')}</td><td><select data-verify="${i}"><option ${/unverified/i.test(x.status||'')?'selected':''}>Unverified</option><option>Verified</option><option>Rejected</option></select></td></tr>`).join(''):'<tr><td colspan="5">No candidates in this stage.</td></tr>';
+      <td>${esc(x.published_date||'Not supplied')}</td><td><select data-verify="${i}"><option value="Unverified" ${st==='unverified'||st==='unverified_public_candidate'?'selected':''}>Unverified</option><option value="Verified" ${st==='verified'?'selected':''}>Verified</option><option value="Rejected" ${st==='rejected'?'selected':''}>Rejected</option></select></td></tr>`;
+    }).join(''):'<tr><td colspan="5">No candidates in this stage.</td></tr>';
+    target.querySelectorAll('[data-verify]').forEach(sel=>{
+      sel.onchange=async()=>{
+        const x=items[Number(sel.dataset.verify)];
+        if(!active||!x||!x.source_url){status('Cannot save: candidate has no source URL.');return;}
+        sel.disabled=true;
+        try{
+          const {data,error}=await db.functions.invoke('lead-generation-agent',{body:{action:'update_candidate_status',discovery_run_id:active.id,source_url:x.source_url,status:sel.value}});
+          if(error)throw error;
+          if(data&&data.error)throw new Error(data.error);
+          x.status=sel.value.toLowerCase();
+          status('Saved: '+sel.value);
+        }catch(e){status('Could not save verification: '+(e.message||e));}
+        finally{sel.disabled=false;}
+      };
+    });
   }
   function open(id){
     const q=requests.find(x=>x.id===id),run=q&&runs.find(x=>x.id===q.discovery_run_id);if(!run){status('Saved report not found.');return;}
     active=run;const root=mount(),items=Array.isArray(run.results)?run.results:[];
-    const stage1=items.filter(x=>x.discovery_stage==='stage_1_genuine_demand');
-    const stage2=items.filter(x=>x.discovery_stage==='stage_2_business_activity');
+    const stage1=items.filter(isStage1);
+    const stage2=items.filter(isStage2);
     const meta=parseMeta(run);
     root.querySelector('[data-title]').textContent='Saved discovery report · '+(service[run.service_interest]||run.service_interest);
     root.querySelector('[data-meta]').textContent='City: '+(meta.city||run.location||'—')+' · PIN: '+(meta.pin_code||'Not provided')+' · Genuine: '+stage1.length+' · Project: '+stage2.length+' · Total: '+items.length+' · '+(run.created_at||'');
