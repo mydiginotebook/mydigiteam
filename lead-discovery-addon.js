@@ -6,29 +6,56 @@
     return;
   }
 
-  const CATEGORIES = {
-    plywood_boards: "Plywood & Boards",
-    doors: "Doors",
-    hardware: "Furniture & Building Hardware",
-    interior_design: "Interior Design & Renovation",
-    modular_kitchen: "Modular Kitchen",
-    construction: "Construction & Projects",
-    carpentry: "Carpentry & Woodwork",
-    electrical: "Electrical",
-    plumbing: "Plumbing & Sanitary",
-    tiles: "Tiles & Flooring",
-    finance: "Finance Requirements",
-    business_collaboration: "Business Collaboration / Partner Search",
-    any_business: "Any Business Category",
-    payment_follow_up: "Payment Follow-up",
-    angad_follow_up: "ANGAD Business Follow-up",
-    mydigi_site: "MYDIGI SITE",
+  // Services (people who need a service). Keys must match the Supabase function.
+  const SERVICES = {
+    home_interior: "Home interior design", furniture: "Furniture making", wardrobe_kitchen: "Wardrobe and modular kitchen",
+    carpenter_repair: "Carpenter repair work", door_window: "Door and window work", false_ceiling: "False ceiling",
+    electrical: "Electrical work", plumbing: "Plumbing work", painting: "Painting work", tiles_flooring: "Tiles and flooring",
+    waterproofing: "Waterproofing and leakage repair", renovation: "Home renovation", new_house: "New house construction team",
+    architect_plan: "Architect and house plan", contractor_mason: "Contractor and mason", materials: "Construction materials purchase",
+    flat: "New flat required", land: "New land required", payment_followup: "Payment follow up", house_purchase: "New house required",
+    finance_need: "Finance need", life_insurance: "Life insurance need", digital_marketing: "Digital marketing team required",
+    jobs_required: "Jobs required", others: "Others (type the need in Keywords)"
+  };
+  // Prospects (shops, builders, projects)
+  const PROSPECTS = {
+    plywood_shops: "Plywood, boards and laminate shops", hardware_shops: "Building and furniture hardware shops",
+    building_materials: "Cement, steel, bricks and sand dealers", tiles_sanitary: "Tiles, marble and sanitary shops",
+    furniture_showrooms: "Furniture and modular kitchen showrooms", interior_firms: "Interior designers and decorators",
+    architects_engineers: "Architects and civil engineers", contractors_builders: "Contractors and builders",
+    construction_projects: "New construction projects"
+  };
+  // Old categories stay readable in history
+  const LEGACY = {
+    plywood_boards: "Plywood & Boards", doors: "Doors", hardware: "Furniture & Building Hardware", interior_design: "Interior Design & Renovation",
+    modular_kitchen: "Modular Kitchen", construction: "Construction & Projects", carpentry: "Carpentry & Woodwork", electrical: "Electrical",
+    plumbing: "Plumbing & Sanitary", tiles: "Tiles & Flooring", finance: "Finance Requirements",
+    business_collaboration: "Business Collaboration / Partner Search", any_business: "Any Business Category",
+    payment_follow_up: "Payment Follow-up", angad_follow_up: "ANGAD Business Follow-up", mydigi_site: "MYDIGI SITE",
     home_maintenance: "Home Maintenance Management"
+  };
+  const TYPES = { verified: "Customer demand", prospect: "Shops & projects", genuine: "Customer demand", both: "Demand + activity", project: "Project activity" };
+  const labelFor = (k) => {
+    k = String(k || "");
+    if (k.indexOf("prospect:") === 0) return PROSPECTS[k.slice(9)] || k;
+    return SERVICES[k] || LEGACY[k] || k || "—";
   };
 
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
+  const opts = (m, first) => (first ? `<option value="">${esc(first)}</option>` : "") +
+    Object.entries(m).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+
+  // Keeps the town name only: "bhubaneswar751016", "bhubaneswar , pin 751016", "Berhampur(Or)" -> town name
+  function cleanPlace(s) {
+    return String(s || "")
+      .replace(/\([^)]*\)/g, " ").split(/[,;|]/)[0]
+      .replace(/\b(pin\s*code|pincode|pin)\b.*$/i, " ")
+      .replace(/\b(g\.?p\.?o|h\.?o|s\.?o|b\.?o)\b\.?/gi, " ")
+      .replace(/\d+/g, " ").replace(/[^\p{L}\p{M} .'-]/gu, " ")
+      .replace(/\s+/g, " ").trim();
+  }
 
   function addEntryButton(ctx) {
     const root = ctx.root;
@@ -48,18 +75,24 @@
     const root = ctx.root;
     root.innerHTML = `
       <div class="topline"><div><div class="eyebrow">MYDIGI AI · PUBLIC OPPORTUNITY DISCOVERY</div>
-      <h2>Universal Lead Generation</h2><div class="small">Find public demand, project activity and connected business opportunities.</div></div>
+      <h2>Universal Lead Generation</h2><div class="small">Find customers who need a service, or shops, builders and new projects in your area.</div></div>
       <button type="button" data-back>Back to Enquiry CRM</button></div>
       <section class="panel">
         <h3>Search opportunities</h3>
         <div class="grid2">
-          <label>City / Town / Locality / PIN<input data-location maxlength="120" placeholder="e.g. Cuttack 753001" required></label>
-          <label>Category<select data-category>${Object.entries(CATEGORIES).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}</select></label>
-          <label>Search type<select data-type><option value="both">Customer demand + recent project activity</option><option value="genuine">Customer demand</option><option value="project">Recent project / business activity</option></select></label>
-          <label>Specific requirement (optional)<input data-focus maxlength="180" placeholder="e.g. modular kitchen required"></label>
+          <label>What do you want to find?<select data-mode>
+            <option value="search_v2">Customers who need a service</option>
+            <option value="prospect_search">Shops, builders and new projects in my area</option></select></label>
+          <label data-service-wrap>Service<select data-service>${opts(SERVICES, "Select service")}</select></label>
+          <label data-target-wrap hidden>Who do you want to find?<select data-target>${opts(PROSPECTS, "Select")}</select></label>
+          <label>Keywords (optional)<input data-keywords maxlength="180" placeholder="e.g. 2BHK interior, sliding wardrobe, urgent"></label>
+          <label>Place or village (town name only)<input data-place maxlength="80" placeholder="e.g. Bhubaneswar"></label>
+          <label>PIN code (6 digits)<input data-pin inputmode="numeric" maxlength="6" placeholder="e.g. 751016"></label>
+          <label>District<input data-district maxlength="80"></label>
+          <label>State<input data-state maxlength="80"></label>
         </div>
         <div class="actions"><button type="button" data-search>Search public opportunities</button></div>
-        <p class="small" data-status role="status">Results are public, unverified signals. Location must be independently checked.</p>
+        <p class="small" data-status role="status">Results are public, unverified signals. A search can take 1 to 2 minutes.</p>
         <div data-results></div>
       </section>
       <section class="panel"><div class="topline"><h3>Search History &amp; Summary</h3><button type="button" class="secondary" data-refresh-history>Refresh</button></div><div data-history>Loading history…</div></section>`;
@@ -84,6 +117,31 @@
       return data;
     };
 
+    $("[data-mode]").addEventListener("change", () => {
+      const prospect = $("[data-mode]").value === "prospect_search";
+      $("[data-service-wrap]").hidden = prospect;
+      $("[data-target-wrap]").hidden = !prospect;
+    });
+    ["[data-place]", "[data-district]", "[data-state]"].forEach((sel) =>
+      $(sel).addEventListener("blur", () => { $(sel).value = cleanPlace($(sel).value); }));
+
+    // PIN fills district and state (free India Post lookup). Place is filled only when empty, and stays editable.
+    $("[data-pin]").addEventListener("input", async (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+      const pin = e.target.value;
+      if (pin.length !== 6) return;
+      try {
+        const r = await fetch("https://api.postalpincode.in/pincode/" + pin);
+        const j = await r.json();
+        const po = j && j[0] && j[0].PostOffice && j[0].PostOffice[0];
+        if (po) {
+          $("[data-district]").value = cleanPlace(po.District);
+          $("[data-state]").value = cleanPlace(po.State);
+          if (!$("[data-place]").value) $("[data-place]").value = cleanPlace(po.Block && po.Block !== "NA" ? po.Block : po.District);
+        }
+      } catch (_) { /* customer can type manually */ }
+    });
+
     async function history() {
       const el = $("[data-history]");
       el.textContent = "Loading history…";
@@ -98,33 +156,38 @@
           `<p class="small"><strong>Summary:</strong> ${rows.length} search(es) · ${withResults} with results · ${totalResults} candidate(s) in total (latest 50 shown)</p>` +
           `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">` +
           `<thead><tr style="text-align:left;border-bottom:1px solid #e6eaf0"><th style="padding:6px">When</th><th style="padding:6px">Location</th><th style="padding:6px">Category</th><th style="padding:6px">Type</th><th style="padding:6px">Results</th><th style="padding:6px">Status</th></tr></thead><tbody>` +
-          rows.map(r => `<tr style="border-bottom:1px solid #f0f2f6"><td style="padding:6px">${esc(when(r.created_at))}</td><td style="padding:6px">${esc(r.location || "—")}${r.pin_code ? " · " + esc(r.pin_code) : ""}</td><td style="padding:6px">${esc(CATEGORIES[r.service_interest] || r.service_interest || "—")}</td><td style="padding:6px">${esc(r.discovery_type || "both")}</td><td style="padding:6px"><strong>${Number(r.result_count) || 0}</strong></td><td style="padding:6px">${esc(r.status || "")}</td></tr>`).join("") +
+          rows.map(r => `<tr style="border-bottom:1px solid #f0f2f6"><td style="padding:6px">${esc(when(r.created_at))}</td><td style="padding:6px">${esc(r.location || "—")}${r.pin_code ? " · " + esc(r.pin_code) : ""}</td><td style="padding:6px">${esc(labelFor(r.service_interest))}</td><td style="padding:6px">${esc(TYPES[r.discovery_type] || r.discovery_type || "—")}</td><td style="padding:6px"><strong>${Number(r.result_count) || 0}</strong></td><td style="padding:6px">${esc(r.status || "")}</td></tr>`).join("") +
           `</tbody></table></div>`;
       } catch(e) { el.textContent = "History unavailable: " + (e.message || e); }
     }
 
     $("[data-search]").addEventListener("click", async () => {
       const btn = $("[data-search]"), status = $("[data-status]"), results = $("[data-results]");
-      const location = $("[data-location]").value.trim();
-      if (!location) { status.textContent = "Enter a city, town, locality or PIN code."; return; }
-      btn.disabled = true; btn.textContent = "Searching…"; results.innerHTML = "";
+      const mode = $("[data-mode]").value;
+      const place = cleanPlace($("[data-place]").value);
+      $("[data-place]").value = place;
+      const pin = $("[data-pin]").value.replace(/\D/g, "");
+      const district = cleanPlace($("[data-district]").value), state = cleanPlace($("[data-state]").value);
+      if (!place) { status.textContent = "Enter the town name only (letters, no PIN or numbers)."; return; }
+      if (pin.length !== 6) { status.textContent = "PIN must be exactly 6 digits."; return; }
+      if (!district || !state) { status.textContent = "District and State are required."; return; }
+      const body = { action: mode, company_id: ctx.companyId, keywords: $("[data-keywords]").value.trim(), place, pin, district, state };
+      if (mode === "prospect_search") {
+        body.target = $("[data-target]").value;
+        if (!body.target) { status.textContent = "Choose who you want to find."; return; }
+      } else {
+        body.service = $("[data-service]").value;
+        if (!body.service) { status.textContent = "Choose a service."; return; }
+        if (body.service === "others" && !body.keywords) { status.textContent = "Type the need in Keywords for Others."; return; }
+      }
+      btn.disabled = true; btn.textContent = "Searching… (1 to 2 minutes)"; results.innerHTML = "";
       try {
-        const data = await invoke({
-          action:"discover", company_id:ctx.companyId,
-          service_interest:$("[data-category]").value, location,
-          focus:$("[data-focus]").value.trim(), discovery_type:$("[data-type]").value, limit:15
-        });
-        const q = String(data.search_quality || "");
-        const quality = q === "complete" ? "All requested provider searches completed." :
-          q.indexOf("partial") === 0 ? "Some provider searches failed; these are partial results." :
-          "Provider status not supplied.";
-        status.textContent = `${quality} ${data.notice || ""}`;
+        const data = await invoke(body);
+        status.textContent = (data.complete ? "All searches completed. " : "Some searches could not finish, so results may be partial. ") + (data.notice || "");
         const n = Number(data.count) || 0;
-        results.innerHTML = `<p><strong>${n} qualifying public candidates found.</strong></p>
-          <p class="small">Demand: ${Number(data.stage_counts?.genuine_demand)||0} · Recent activity: ${Number(data.stage_counts?.recent_business_activity)||0}</p>
-          <p class="small">Search status: ${esc(data.status || "")} · Provider searches: ${Number(data.provider_queries_succeeded)||0} of ${Number(data.provider_queries_planned)||0} succeeded${data.pin_code ? " · PIN " + esc(data.pin_code) : ""}</p>
-          <p class="small">Location status: ${esc(data.location_validation || "Unverified — search terms are not geographic proof.")}</p>
-          <p class="small" data-admin-note>${n > 0 ? "Sending the detailed report to MYDIGI Admin…" : "No candidates found, so no report was sent to Admin."}</p>`;
+        results.innerHTML = `<p><strong>${n} public match${n === 1 ? "" : "es"} found.</strong></p>
+          <p class="small">Search status: ${esc(data.status || "")} · ${esc(data.location || "")}</p>
+          <p class="small" data-admin-note>${n > 0 ? "Sending the detailed report to MYDIGI Admin…" : "No matches found, so no report was sent to Admin."}</p>`;
         if (n > 0 && data.discovery_run_id) {
           const note = results.querySelector("[data-admin-note]");
           try {
