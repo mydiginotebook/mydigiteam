@@ -62,7 +62,7 @@
         <p class="small" data-status role="status">Results are public, unverified signals. Location must be independently checked.</p>
         <div data-results></div>
       </section>
-      <section class="panel"><h3>Search History</h3><div data-history>Loading history…</div></section>`;
+      <section class="panel"><div class="topline"><h3>Search History &amp; Summary</h3><button type="button" class="secondary" data-refresh-history>Refresh</button></div><div data-history>Loading history…</div></section>`;
     root.querySelector("[data-back]").addEventListener("click", () => window.MYDIGILeadGeneration.init(ctx));
     const $ = (s) => root.querySelector(s);
 
@@ -86,20 +86,20 @@
 
     async function history() {
       const el = $("[data-history]");
+      el.textContent = "Loading history…";
       try {
         const data = await invoke({action:"history",company_id:ctx.companyId});
         const rows = Array.isArray(data.history) ? data.history : [];
-        if (!rows.length) { el.textContent = "No completed searches yet."; return; }
-        const groups = {};
-        rows.forEach(r => {
-          const d = new Date(r.created_at);
-          const key = Number.isNaN(d.getTime()) ? "Date unavailable" : d.toLocaleDateString();
-          (groups[key] ||= []).push(r);
-        });
-        el.innerHTML = Object.entries(groups).map(([day,items]) =>
-          `<details><summary><strong>${esc(day)}</strong> · ${items.length} search(es)</summary><ul>` +
-          items.map(r => `<li>${esc(r.location || "Location not supplied")} · ${esc(CATEGORIES[r.service_interest] || r.service_interest)} · ${esc(r.discovery_type || "both")} · ${esc(new Date(r.created_at).toLocaleTimeString())} · <strong>${Number(r.result_count)||0} results</strong> · ${esc(r.status || "")}</li>`).join("") +
-          `</ul></details>`).join("");
+        if (!rows.length) { el.textContent = "No searches saved yet."; return; }
+        const totalResults = rows.reduce((n, r) => n + (Number(r.result_count) || 0), 0);
+        const withResults = rows.filter(r => Number(r.result_count) > 0).length;
+        const when = (v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString() + " " + d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); };
+        el.innerHTML =
+          `<p class="small"><strong>Summary:</strong> ${rows.length} search(es) · ${withResults} with results · ${totalResults} candidate(s) in total (latest 50 shown)</p>` +
+          `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">` +
+          `<thead><tr style="text-align:left;border-bottom:1px solid #e6eaf0"><th style="padding:6px">When</th><th style="padding:6px">Location</th><th style="padding:6px">Category</th><th style="padding:6px">Type</th><th style="padding:6px">Results</th><th style="padding:6px">Status</th></tr></thead><tbody>` +
+          rows.map(r => `<tr style="border-bottom:1px solid #f0f2f6"><td style="padding:6px">${esc(when(r.created_at))}</td><td style="padding:6px">${esc(r.location || "—")}${r.pin_code ? " · " + esc(r.pin_code) : ""}</td><td style="padding:6px">${esc(CATEGORIES[r.service_interest] || r.service_interest || "—")}</td><td style="padding:6px">${esc(r.discovery_type || "both")}</td><td style="padding:6px"><strong>${Number(r.result_count) || 0}</strong></td><td style="padding:6px">${esc(r.status || "")}</td></tr>`).join("") +
+          `</tbody></table></div>`;
       } catch(e) { el.textContent = "History unavailable: " + (e.message || e); }
     }
 
@@ -119,14 +119,29 @@
           q.indexOf("partial") === 0 ? "Some provider searches failed; these are partial results." :
           "Provider status not supplied.";
         status.textContent = `${quality} ${data.notice || ""}`;
-        results.innerHTML = `<p><strong>${Number(data.count)||0} qualifying public candidates found.</strong></p>
+        const n = Number(data.count) || 0;
+        results.innerHTML = `<p><strong>${n} qualifying public candidates found.</strong></p>
           <p class="small">Demand: ${Number(data.stage_counts?.genuine_demand)||0} · Recent activity: ${Number(data.stage_counts?.recent_business_activity)||0}</p>
-          <p class="small">Location status: ${esc(data.location_validation || "Unverified — search terms are not geographic proof.")}</p>`;
+          <p class="small">Search status: ${esc(data.status || "")} · Provider searches: ${Number(data.provider_queries_succeeded)||0} of ${Number(data.provider_queries_planned)||0} succeeded${data.pin_code ? " · PIN " + esc(data.pin_code) : ""}</p>
+          <p class="small">Location status: ${esc(data.location_validation || "Unverified — search terms are not geographic proof.")}</p>
+          <p class="small" data-admin-note>${n > 0 ? "Sending the detailed report to MYDIGI Admin…" : "No candidates found, so no report was sent to Admin."}</p>`;
+        if (n > 0 && data.discovery_run_id) {
+          const note = results.querySelector("[data-admin-note]");
+          try {
+            const r = await invoke({ action: "request_report", discovery_run_id: data.discovery_run_id });
+            note.textContent = r.already_requested
+              ? "A detailed report request already exists for this search (status: " + (r.status || "pending") + ")."
+              : "Detailed report sent to MYDIGI Admin (status: " + (r.status || "pending") + ").";
+          } catch (e2) {
+            note.textContent = "Search saved, but the Admin report request failed: " + (e2.message || e2);
+          }
+        }
         await history();
       } catch(e) {
         status.textContent = "Search failed: " + (e.message || e);
       } finally { btn.disabled = false; btn.textContent = "Search public opportunities"; }
     });
+    $("[data-refresh-history]").addEventListener("click", history);
     await history();
   }
 
