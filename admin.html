@@ -97,5 +97,5 @@ db.auth.getSession().then(({data,error})=>{if(error)note('loginMsg','Session che
 db.auth.onAuthStateChange((_event,session)=>{checkAdmin(session);});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script> 
-<script src="./admin-lead-reports.js?v=2"></script>
+<script src="./admin-lead-reports.js?v=3"></script>
 </body></html>
